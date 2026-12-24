@@ -15,14 +15,14 @@
 [![Status](https://img.shields.io/badge/status-active-22C55E?style=for-the-badge)](#)
 [![Author](https://img.shields.io/badge/by-Miabeyefendi-0EA5E9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Miabeyefendi)
 
-**English** · [Türkçe](./README_TR.md) · [Español](./README_ES.md) · [简体中文](./README_ZH.md) · [Русский](./README_RU.md)
+**English** · [Türkçe](./docs/locales/README_TR.md) · [Español](./docs/locales/README_ES.md) · [简体中文](./docs/locales/README_ZH.md) · [Русский](./docs/locales/README_RU.md)
 
-[Install](#-installation) · [Features](#-highlights) · [Usage](#-quick-start) · [Tutorial](./TUTORIAL.md) · [Changelog](./CHANGELOG.md)
+[Install](#-installation) · [Features](#-highlights) · [Usage](#-quick-start) · [Tutorial](./docs/guides/TUTORIAL.md) · [Changelog](./CHANGELOG.md)
 
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/releases/latest">
   <img src="./assets/btn-download.svg" height="52" alt="Download the latest release">
 </a>
-<a href="./TUTORIAL.md">
+<a href="./docs/guides/TUTORIAL.md">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-tutorial-dark.svg">
     <img src="./assets/btn-tutorial.svg" height="52" alt="Read the tutorial">
@@ -64,8 +64,8 @@
 
 | Version | File | What it is |
 |---|---|---|
-| **v2** | [`instadm-scraper-v2.js`](./instadm-scraper-v2.js) | The current one. Overlay UI, media capture, ZIP export, transcription. |
-| **v1** | [`instadm-scraper.js`](./instadm-scraper.js) | The original. Console output only, text export, 342 lines. Kept for anyone who wants something small they can read end to end. |
+| **v2** | [`instadm-scraper-v2.js`](./src/core/instadm-scraper-v2.js) | The current one. Overlay UI, media capture, ZIP export, transcription. |
+| **v1** | [`instadm-scraper.js`](./src/core/instadm-scraper.js) | The original. Console output only, text export, 342 lines. Kept for anyone who wants something small they can read end to end. |
 
 <details>
 <summary><b>Prefer to clone?</b></summary>
@@ -85,7 +85,7 @@ No build step and no dependencies.
 1. Open [www.instagram.com](https://www.instagram.com/) on desktop and log in.
 2. **Open the DM thread you want to save.** The script reads the conversation that is currently on screen, so this step is not optional.
 3. Open the console. `F12` or `Ctrl + Shift + J` on Chrome and Edge, `Ctrl + Shift + K` on Firefox. On a Mac, `Cmd + Option + J`.
-4. Paste [`instadm-scraper-v2.js`](./instadm-scraper-v2.js) in full and press Enter.
+4. Paste [`instadm-scraper-v2.js`](./src/core/instadm-scraper-v2.js) in full and press Enter.
 5. The overlay appears. Start the scan, wait for it to walk back through the thread, then choose an export format.
 
 > **If you get "Conversation container not found", you are not inside a thread.** Opening the inbox is not enough. Click into the actual conversation first, wait for the messages to render, then paste the script.
@@ -106,13 +106,13 @@ Everything is set in the overlay, nothing is edited in the file.
 | Media | Download media | Fetch the actual files and package them into the ZIP |
 | Media | Transcription | Collect Instagram's transcripts for voice messages |
 
-How each of these works underneath, and what to do when one of them misbehaves, is in the [tutorial](./TUTORIAL.md).
+How each of these works underneath, and what to do when one of them misbehaves, is in the [tutorial](./docs/guides/TUTORIAL.md).
 
 ---
 
 ## 📖 Documentation
 
-- [**Tutorial**](./TUTORIAL.md) - how the capture, sender detection, transcription and ZIP engines actually work
+- [**Tutorial**](./docs/guides/TUTORIAL.md) - how the capture, sender detection, transcription and ZIP engines actually work
 - [**Changelog**](./CHANGELOG.md) - what changed in each release
 - [**Contributing**](./CONTRIBUTING.md) - how to send a change
 - [**Security**](./SECURITY.md) - how to report a vulnerability privately

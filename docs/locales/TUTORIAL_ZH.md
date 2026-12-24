@@ -4,9 +4,9 @@
 
 **v2.0.0 · 最后更新 2026-08-18**
 
-[English](./TUTORIAL.md) · [Türkçe](./TUTORIAL_TR.md) · [Español](./TUTORIAL_ES.md) · **简体中文** · [Русский](./TUTORIAL_RU.md)
+[English](../guides/TUTORIAL.md) · [Türkçe](./TUTORIAL_TR.md) · [Español](./TUTORIAL_ES.md) · **简体中文** · [Русский](./TUTORIAL_RU.md)
 
-[返回 README](./README_ZH.md) · [更新日志](./CHANGELOG.md)
+[返回 README](./README_ZH.md) · [更新日志](../../CHANGELOG.md)
 
 </div>
 
@@ -234,7 +234,7 @@ Instagram 确实提供数据下载，但拿到手的压缩包是为了满足合�
 ---
 
 <div align="center">
-<img src="./assets/divider.svg" width="100%" height="3" alt="">
+<img src="../../assets/divider.svg" width="100%" height="3" alt="">
 <br/>
 <sub>由 <b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b> 制作 · <a href="./README_ZH.md">返回 README</a></sub>
 </div>

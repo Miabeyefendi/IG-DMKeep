@@ -1,31 +1,31 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
-  <img src="./assets/logo.svg" width="120" alt="IG-DMKeep">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/logo-dark.svg">
+  <img src="../../assets/logo.svg" width="120" alt="IG-DMKeep">
 </picture>
 
 # IG-DMKeep
 
 **Kendi Instagram konuşmalarını kaybetmeden önce kaydet. Zaman damgaları, gönderici bilgisi, tepkiler ve medyayla birlikte tüm geçmiş; JSON, TXT, Markdown veya ZIP olarak. Her şey senin tarayıcında olup biter.**
 
-[![Lisans: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-A78BFA?style=for-the-badge&logo=gnu&logoColor=white)](./LICENSE)
+[![Lisans: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-A78BFA?style=for-the-badge&logo=gnu&logoColor=white)](../../LICENSE)
 [![Sürüm](https://img.shields.io/github/v/release/Miabeyefendi/IG-DMKeep?style=for-the-badge&color=F59E0B&label=version)](https://github.com/Miabeyefendi/IG-DMKeep/releases/latest)
 [![Platform](https://img.shields.io/badge/Browser_Console-1E293B?style=for-the-badge&logo=googlechrome&logoColor=white)](#-kurulum)
 [![Durum](https://img.shields.io/badge/status-active-22C55E?style=for-the-badge)](#)
 [![Yazar](https://img.shields.io/badge/by-Miabeyefendi-0EA5E9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Miabeyefendi)
 
-[English](./README.md) · **Türkçe** · [Español](./README_ES.md) · [简体中文](./README_ZH.md) · [Русский](./README_RU.md)
+[English](../../README.md) · **Türkçe** · [Español](./README_ES.md) · [简体中文](./README_ZH.md) · [Русский](./README_RU.md)
 
-[Kurulum](#-kurulum) · [Özellikler](#-öne-çıkanlar) · [Kullanım](#-hızlı-başlangıç) · [Rehber](./TUTORIAL_TR.md) · [Değişiklikler](./CHANGELOG.md)
+[Kurulum](#-kurulum) · [Özellikler](#-öne-çıkanlar) · [Kullanım](#-hızlı-başlangıç) · [Rehber](./TUTORIAL_TR.md) · [Değişiklikler](../../CHANGELOG.md)
 
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/releases/latest">
-  <img src="./assets/btn-download.svg" height="52" alt="En son sürümü indir">
+  <img src="../../assets/btn-download.svg" height="52" alt="En son sürümü indir">
 </a>
 <a href="./TUTORIAL_TR.md">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-tutorial-dark.svg">
-    <img src="./assets/btn-tutorial.svg" height="52" alt="Rehberi oku">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-tutorial-dark.svg">
+    <img src="../../assets/btn-tutorial.svg" height="52" alt="Rehberi oku">
   </picture>
 </a>
 
@@ -64,8 +64,8 @@
 
 | Sürüm | Dosya | Nedir |
 |---|---|---|
-| **v2** | [`instadm-scraper-v2.js`](./instadm-scraper-v2.js) | Güncel olan. Arayüz, medya yakalama, ZIP, transkript. |
-| **v1** | [`instadm-scraper.js`](./instadm-scraper.js) | İlk sürüm. Sadece konsol çıktısı, metin dışa aktarma, 342 satır. Baştan sona okuyabileceği küçük bir şey isteyenler için duruyor. |
+| **v2** | [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) | Güncel olan. Arayüz, medya yakalama, ZIP, transkript. |
+| **v1** | [`instadm-scraper.js`](../../src/core/instadm-scraper.js) | İlk sürüm. Sadece konsol çıktısı, metin dışa aktarma, 342 satır. Baştan sona okuyabileceği küçük bir şey isteyenler için duruyor. |
 
 <details>
 <summary><b>Klonlamayı mı tercih edersin?</b></summary>
@@ -85,7 +85,7 @@ Derleme adımı yok, bağımlılık yok.
 1. Masaüstünde [www.instagram.com](https://www.instagram.com/) adresine git ve giriş yap.
 2. **Kaydetmek istediğin DM sohbetini aç.** Script ekranda açık olan konuşmayı okur, yani bu adım isteğe bağlı değil.
 3. Konsolu aç. Chrome ve Edge'de `F12` veya `Ctrl + Shift + J`, Firefox'ta `Ctrl + Shift + K`. Mac'te `Cmd + Option + J`.
-4. [`instadm-scraper-v2.js`](./instadm-scraper-v2.js) dosyasının tamamını yapıştır ve Enter'a bas.
+4. [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) dosyasının tamamını yapıştır ve Enter'a bas.
 5. Arayüz belirir. Taramayı başlat, sohbette geriye doğru yürümesini bekle, sonra bir dışa aktarma biçimi seç.
 
 > **"Conversation container not found" hatası alıyorsan bir sohbetin içinde değilsin.** Gelen kutusunu açmak yetmez. Önce sohbetin kendisine tıkla, mesajlar görünene kadar bekle, sonra scripti yapıştır.
@@ -113,9 +113,9 @@ Bunların arka planda nasıl çalıştığı ve biri aksadığında ne yapılaca
 ## 📖 Belgeler
 
 - [**Rehber**](./TUTORIAL_TR.md) - yakalama, gönderici tespiti, transkript ve ZIP motorlarının gerçekte nasıl çalıştığı
-- [**Değişiklikler**](./CHANGELOG.md) - her sürümde ne değişti
-- [**Katkıda bulunma**](./CONTRIBUTING.md) - nasıl değişiklik gönderilir
-- [**Güvenlik**](./SECURITY.md) - zafiyet nasıl özel olarak bildirilir
+- [**Değişiklikler**](../../CHANGELOG.md) - her sürümde ne değişti
+- [**Katkıda bulunma**](../../CONTRIBUTING.md) - nasıl değişiklik gönderilir
+- [**Güvenlik**](../../SECURITY.md) - zafiyet nasıl özel olarak bildirilir
 
 ---
 
@@ -167,19 +167,19 @@ v2, tek oturuşta okuyabileceğin kadar küçük bir şey istemiyorsan. v1 342 s
 
 ## 🤝 Katkıda bulunma
 
-Katkılar memnuniyetle karşılanır. Önce [CONTRIBUTING.md](./CONTRIBUTING.md) ve [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) dosyalarını oku. Katkıda bulunarak eserini AGPL-3.0 altında lisanslamayı kabul edersin.
+Katkılar memnuniyetle karşılanır. Önce [CONTRIBUTING.md](../../CONTRIBUTING.md) ve [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) dosyalarını oku. Katkıda bulunarak eserini AGPL-3.0 altında lisanslamayı kabul edersin.
 
 <div align="center">
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/issues/new?template=bug_report.yml">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-report-bug-dark.svg">
-    <img src="./assets/btn-report-bug.svg" height="52" alt="Hata bildir">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-report-bug-dark.svg">
+    <img src="../../assets/btn-report-bug.svg" height="52" alt="Hata bildir">
   </picture>
 </a>
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-star-dark.svg">
-    <img src="./assets/btn-star.svg" height="52" alt="Bu depoya yıldız ver">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-star-dark.svg">
+    <img src="../../assets/btn-star.svg" height="52" alt="Bu depoya yıldız ver">
   </picture>
 </a>
 </div>
@@ -188,16 +188,16 @@ Katkılar memnuniyetle karşılanır. Önce [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## 🛡️ Güvenlik
 
-Bir zafiyet mi buldun? Halka açık issue açma. [SECURITY.md](./SECURITY.md) dosyasındaki özel süreci izle.
+Bir zafiyet mi buldun? Halka açık issue açma. [SECURITY.md](../../SECURITY.md) dosyasındaki özel süreci izle.
 
 ---
 
 ## 📜 Lisans
 
-IG-DMKeep; [NOTICE](./NOTICE) dosyasındaki ek şartlarla birlikte **GNU Affero General Public License v3.0 (AGPL-3.0)** altında lisanslanmıştır. Kısaca:
+IG-DMKeep; [NOTICE](../../NOTICE) dosyasındaki ek şartlarla birlikte **GNU Affero General Public License v3.0 (AGPL-3.0)** altında lisanslanmıştır. Kısaca:
 
 - Eksiksiz kaynak kodu AGPL-3.0 altında erişilebilir tuttuğun sürece (barındırılan, SaaS veya ağ kullanımı dahil, AGPL Bölüm 13) ve aşağıdaki yazar atfını koruduğun sürece bu eseri **ücretsiz** kullanabilir, inceleyebilir, değiştirebilir, dağıtabilir ve hatta para kazanabilirsin.
-- Bu eseri kapalı kaynaklı veya tescilli bir üründe kullanmak ya da kapalı bir SaaS olarak çalıştırmak için **ayrı, yazılı bir ticari lisans** gerekir; royalti veya gelir payı içerebilir. Bkz. [NOTICE](./NOTICE), Bölüm 8; benimle iletişime geç.
+- Bu eseri kapalı kaynaklı veya tescilli bir üründe kullanmak ya da kapalı bir SaaS olarak çalıştırmak için **ayrı, yazılı bir ticari lisans** gerekir; royalti veya gelir payı içerebilir. Bkz. [NOTICE](../../NOTICE), Bölüm 8; benimle iletişime geç.
 
 ### Atıf (zorunlu)
 
@@ -207,7 +207,7 @@ AGPL-3.0 Bölüm 7(b) uyarınca aşağıdaki atıf; bu projenin her kopyasında,
 
 ### Sorumluluk reddi
 
-Bu yazılım, hiçbir garanti olmaksızın "olduğu gibi" sunulur. Tamamen kendi riskinle çalıştırırsın ve kendi kullanımından, etkileştiği herhangi bir üçüncü taraf platformun (özellikle Instagram) kullanım koşullarına uymak dahil, yalnızca sen sorumlusun. Instagram bu projeyle bağlı veya onu onaylamış değildir; adı ve ticari markaları sahibine aittir. Yazar; hesap yasakları, veri kaybı veya başka herhangi bir zarardan, uygulanabilir yasanın izin verdiği azami ölçüde sorumlu değildir. Tam şartlar [LICENSE](./LICENSE) ve [NOTICE](./NOTICE) dosyalarındadır.
+Bu yazılım, hiçbir garanti olmaksızın "olduğu gibi" sunulur. Tamamen kendi riskinle çalıştırırsın ve kendi kullanımından, etkileştiği herhangi bir üçüncü taraf platformun (özellikle Instagram) kullanım koşullarına uymak dahil, yalnızca sen sorumlusun. Instagram bu projeyle bağlı veya onu onaylamış değildir; adı ve ticari markaları sahibine aittir. Yazar; hesap yasakları, veri kaybı veya başka herhangi bir zarardan, uygulanabilir yasanın izin verdiği azami ölçüde sorumlu değildir. Tam şartlar [LICENSE](../../LICENSE) ve [NOTICE](../../NOTICE) dosyalarındadır.
 
 ---
 
@@ -218,7 +218,7 @@ Bu yazılım, hiçbir garanti olmaksızın "olduğu gibi" sunulur. Tamamen kendi
 
 <div align="center">
 <br/>
-<img src="./assets/divider.svg" width="100%" height="3" alt="">
+<img src="../../assets/divider.svg" width="100%" height="3" alt="">
 <br/>
 <sub><b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b> tarafından yapıldı</sub>
 </div>

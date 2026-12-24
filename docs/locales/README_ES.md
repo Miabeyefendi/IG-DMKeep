@@ -1,31 +1,31 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
-  <img src="./assets/logo.svg" width="120" alt="IG-DMKeep">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/logo-dark.svg">
+  <img src="../../assets/logo.svg" width="120" alt="IG-DMKeep">
 </picture>
 
 # IG-DMKeep
 
 **Guarda tus propias conversaciones de Instagram antes de perderlas. Historial completo con marcas de tiempo, remitente, reacciones y multimedia, exportado a JSON, TXT, Markdown o ZIP. Todo ocurre en tu navegador.**
 
-[![Licencia: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-A78BFA?style=for-the-badge&logo=gnu&logoColor=white)](./LICENSE)
+[![Licencia: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-A78BFA?style=for-the-badge&logo=gnu&logoColor=white)](../../LICENSE)
 [![Versión](https://img.shields.io/github/v/release/Miabeyefendi/IG-DMKeep?style=for-the-badge&color=F59E0B&label=version)](https://github.com/Miabeyefendi/IG-DMKeep/releases/latest)
 [![Plataforma](https://img.shields.io/badge/Browser_Console-1E293B?style=for-the-badge&logo=googlechrome&logoColor=white)](#-instalación)
 [![Estado](https://img.shields.io/badge/status-active-22C55E?style=for-the-badge)](#)
 [![Autor](https://img.shields.io/badge/by-Miabeyefendi-0EA5E9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Miabeyefendi)
 
-[English](./README.md) · [Türkçe](./README_TR.md) · **Español** · [简体中文](./README_ZH.md) · [Русский](./README_RU.md)
+[English](../../README.md) · [Türkçe](./README_TR.md) · **Español** · [简体中文](./README_ZH.md) · [Русский](./README_RU.md)
 
-[Instalación](#-instalación) · [Funciones](#-lo-destacado) · [Uso](#-inicio-rápido) · [Guía](./TUTORIAL_ES.md) · [Cambios](./CHANGELOG.md)
+[Instalación](#-instalación) · [Funciones](#-lo-destacado) · [Uso](#-inicio-rápido) · [Guía](./TUTORIAL_ES.md) · [Cambios](../../CHANGELOG.md)
 
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/releases/latest">
-  <img src="./assets/btn-download.svg" height="52" alt="Descargar la última versión">
+  <img src="../../assets/btn-download.svg" height="52" alt="Descargar la última versión">
 </a>
 <a href="./TUTORIAL_ES.md">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-tutorial-dark.svg">
-    <img src="./assets/btn-tutorial.svg" height="52" alt="Leer la guía">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-tutorial-dark.svg">
+    <img src="../../assets/btn-tutorial.svg" height="52" alt="Leer la guía">
   </picture>
 </a>
 
@@ -64,8 +64,8 @@
 
 | Versión | Archivo | Qué es |
 |---|---|---|
-| **v2** | [`instadm-scraper-v2.js`](./instadm-scraper-v2.js) | La actual. Interfaz superpuesta, captura de multimedia, exportación ZIP, transcripción. |
-| **v1** | [`instadm-scraper.js`](./instadm-scraper.js) | La original. Solo salida por consola, exportación de texto, 342 líneas. Se mantiene para quien quiera algo pequeño que pueda leer de principio a fin. |
+| **v2** | [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) | La actual. Interfaz superpuesta, captura de multimedia, exportación ZIP, transcripción. |
+| **v1** | [`instadm-scraper.js`](../../src/core/instadm-scraper.js) | La original. Solo salida por consola, exportación de texto, 342 líneas. Se mantiene para quien quiera algo pequeño que pueda leer de principio a fin. |
 
 <details>
 <summary><b>¿Prefieres clonarlo?</b></summary>
@@ -85,7 +85,7 @@ Sin compilación y sin dependencias.
 1. Abre [www.instagram.com](https://www.instagram.com/) en escritorio e inicia sesión.
 2. **Abre el hilo de DM que quieres guardar.** El script lee la conversación que está en pantalla, así que este paso no es opcional.
 3. Abre la consola. `F12` o `Ctrl + Shift + J` en Chrome y Edge, `Ctrl + Shift + K` en Firefox. En Mac, `Cmd + Option + J`.
-4. Pega [`instadm-scraper-v2.js`](./instadm-scraper-v2.js) completo y pulsa Enter.
+4. Pega [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) completo y pulsa Enter.
 5. Aparece la interfaz. Inicia el escaneo, espera a que recorra el hilo hacia atrás y luego elige un formato de exportación.
 
 > **Si te sale "Conversation container not found", no estás dentro de un hilo.** Abrir la bandeja de entrada no basta. Entra en la conversación concreta, espera a que se rendericen los mensajes y solo entonces pega el script.
@@ -113,9 +113,9 @@ Cómo funciona cada una por dentro, y qué hacer cuando alguna falla, está en l
 ## 📖 Documentación
 
 - [**Guía**](./TUTORIAL_ES.md) - cómo funcionan realmente los motores de captura, detección de remitente, transcripción y ZIP
-- [**Cambios**](./CHANGELOG.md) - qué cambió en cada versión
-- [**Contribuir**](./CONTRIBUTING.md) - cómo enviar un cambio
-- [**Seguridad**](./SECURITY.md) - cómo informar de una vulnerabilidad en privado
+- [**Cambios**](../../CHANGELOG.md) - qué cambió en cada versión
+- [**Contribuir**](../../CONTRIBUTING.md) - cómo enviar un cambio
+- [**Seguridad**](../../SECURITY.md) - cómo informar de una vulnerabilidad en privado
 
 ---
 
@@ -167,19 +167,19 @@ v2, salvo que quieras algo lo bastante pequeño como para leerlo de una sentada.
 
 ## 🤝 Contribuir
 
-Las contribuciones son bienvenidas. Lee primero [CONTRIBUTING.md](./CONTRIBUTING.md) y [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md). Al contribuir aceptas licenciar tu trabajo bajo la AGPL-3.0.
+Las contribuciones son bienvenidas. Lee primero [CONTRIBUTING.md](../../CONTRIBUTING.md) y [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md). Al contribuir aceptas licenciar tu trabajo bajo la AGPL-3.0.
 
 <div align="center">
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/issues/new?template=bug_report.yml">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-report-bug-dark.svg">
-    <img src="./assets/btn-report-bug.svg" height="52" alt="Informar de un fallo">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-report-bug-dark.svg">
+    <img src="../../assets/btn-report-bug.svg" height="52" alt="Informar de un fallo">
   </picture>
 </a>
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-star-dark.svg">
-    <img src="./assets/btn-star.svg" height="52" alt="Dar una estrella a este repositorio">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-star-dark.svg">
+    <img src="../../assets/btn-star.svg" height="52" alt="Dar una estrella a este repositorio">
   </picture>
 </a>
 </div>
@@ -188,16 +188,16 @@ Las contribuciones son bienvenidas. Lee primero [CONTRIBUTING.md](./CONTRIBUTING
 
 ## 🛡️ Seguridad
 
-¿Has encontrado una vulnerabilidad? No abras una incidencia pública. Sigue el proceso privado descrito en [SECURITY.md](./SECURITY.md).
+¿Has encontrado una vulnerabilidad? No abras una incidencia pública. Sigue el proceso privado descrito en [SECURITY.md](../../SECURITY.md).
 
 ---
 
 ## 📜 Licencia
 
-IG-DMKeep está licenciado bajo la **GNU Affero General Public License v3.0 (AGPL-3.0)**, junto con los términos suplementarios del archivo [NOTICE](./NOTICE). En resumen:
+IG-DMKeep está licenciado bajo la **GNU Affero General Public License v3.0 (AGPL-3.0)**, junto con los términos suplementarios del archivo [NOTICE](../../NOTICE). En resumen:
 
 - Puedes usar, estudiar, modificar, redistribuir e incluso ganar dinero con esta obra de forma gratuita, **siempre que** mantengas el código fuente completo disponible bajo la AGPL-3.0, incluido cualquier uso alojado, SaaS o en red (AGPL Sección 13), y conserves la atribución de autoría indicada abajo.
-- Para usar esta obra en un producto propietario o de código cerrado, o para ejecutarla como un SaaS cerrado, necesitas una **licencia comercial escrita aparte**, que puede incluir regalías o reparto de ingresos. Consulta [NOTICE](./NOTICE), Sección 8, y contacta conmigo.
+- Para usar esta obra en un producto propietario o de código cerrado, o para ejecutarla como un SaaS cerrado, necesitas una **licencia comercial escrita aparte**, que puede incluir regalías o reparto de ingresos. Consulta [NOTICE](../../NOTICE), Sección 8, y contacta conmigo.
 
 ### Atribución (obligatoria)
 
@@ -207,7 +207,7 @@ Según la Sección 7(b) de la AGPL-3.0, la siguiente atribución debe conservars
 
 ### Descargo de responsabilidad
 
-Este software se proporciona "tal cual", sin garantía de ningún tipo. Lo ejecutas por tu cuenta y riesgo y eres la única persona responsable de tu propio uso, incluido el cumplimiento de los términos de servicio de cualquier plataforma de terceros con la que interactúe, en particular Instagram. Instagram no está afiliado a este proyecto ni lo respalda; su nombre y sus marcas pertenecen a su propietario. El autor no acepta responsabilidad alguna por bloqueos de cuenta, pérdida de datos ni ningún otro daño, en la máxima medida permitida por la ley aplicable. Los términos completos están en los archivos [LICENSE](./LICENSE) y [NOTICE](./NOTICE).
+Este software se proporciona "tal cual", sin garantía de ningún tipo. Lo ejecutas por tu cuenta y riesgo y eres la única persona responsable de tu propio uso, incluido el cumplimiento de los términos de servicio de cualquier plataforma de terceros con la que interactúe, en particular Instagram. Instagram no está afiliado a este proyecto ni lo respalda; su nombre y sus marcas pertenecen a su propietario. El autor no acepta responsabilidad alguna por bloqueos de cuenta, pérdida de datos ni ningún otro daño, en la máxima medida permitida por la ley aplicable. Los términos completos están en los archivos [LICENSE](../../LICENSE) y [NOTICE](../../NOTICE).
 
 ---
 
@@ -218,7 +218,7 @@ Este software se proporciona "tal cual", sin garantía de ningún tipo. Lo ejecu
 
 <div align="center">
 <br/>
-<img src="./assets/divider.svg" width="100%" height="3" alt="">
+<img src="../../assets/divider.svg" width="100%" height="3" alt="">
 <br/>
 <sub>Creado por <b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b></sub>
 </div>

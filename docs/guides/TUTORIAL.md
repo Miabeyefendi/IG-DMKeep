@@ -4,16 +4,16 @@
 
 **v2.0.0 · Last updated 2026-08-18**
 
-**English** · [Türkçe](./TUTORIAL_TR.md) · [Español](./TUTORIAL_ES.md) · [简体中文](./TUTORIAL_ZH.md) · [Русский](./TUTORIAL_RU.md)
+**English** · [Türkçe](../locales/TUTORIAL_TR.md) · [Español](../locales/TUTORIAL_ES.md) · [简体中文](../locales/TUTORIAL_ZH.md) · [Русский](../locales/TUTORIAL_RU.md)
 
-[Back to README](./README.md) · [Changelog](./CHANGELOG.md)
+[Back to README](../../README.md) · [Changelog](../../CHANGELOG.md)
 
 </div>
 
 ---
 
 This document explains how IG-DMKeep works underneath. If you only want to run
-it, the [README](./README.md) is shorter.
+it, the [README](../../README.md) is shorter.
 
 ## 📑 Contents
 
@@ -285,7 +285,7 @@ No. The conversation is rendered differently and the selectors do not apply.
 ---
 
 <div align="center">
-<img src="./assets/divider.svg" width="100%" height="3" alt="">
+<img src="../../assets/divider.svg" width="100%" height="3" alt="">
 <br/>
-<sub>Built by <b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b> · <a href="./README.md">Back to README</a></sub>
+<sub>Built by <b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b> · <a href="../../README.md">Back to README</a></sub>
 </div>

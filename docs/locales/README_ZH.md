@@ -1,31 +1,31 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
-  <img src="./assets/logo.svg" width="120" alt="IG-DMKeep">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/logo-dark.svg">
+  <img src="../../assets/logo.svg" width="120" alt="IG-DMKeep">
 </picture>
 
 # IG-DMKeep
 
 **在弄丢之前，把你自己的 Instagram 私信存下来。完整的聊天记录，带时间戳、发送者、表情回应和媒体文件，可导出为 JSON、TXT、Markdown 或 ZIP。全过程都在你的浏览器里完成。**
 
-[![许可证: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-A78BFA?style=for-the-badge&logo=gnu&logoColor=white)](./LICENSE)
+[![许可证: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-A78BFA?style=for-the-badge&logo=gnu&logoColor=white)](../../LICENSE)
 [![版本](https://img.shields.io/github/v/release/Miabeyefendi/IG-DMKeep?style=for-the-badge&color=F59E0B&label=version)](https://github.com/Miabeyefendi/IG-DMKeep/releases/latest)
 [![平台](https://img.shields.io/badge/Browser_Console-1E293B?style=for-the-badge&logo=googlechrome&logoColor=white)](#-安装)
 [![状态](https://img.shields.io/badge/status-active-22C55E?style=for-the-badge)](#)
 [![作者](https://img.shields.io/badge/by-Miabeyefendi-0EA5E9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Miabeyefendi)
 
-[English](./README.md) · [Türkçe](./README_TR.md) · [Español](./README_ES.md) · **简体中文** · [Русский](./README_RU.md)
+[English](../../README.md) · [Türkçe](./README_TR.md) · [Español](./README_ES.md) · **简体中文** · [Русский](./README_RU.md)
 
-[安装](#-安装) · [功能](#-亮点) · [用法](#-快速开始) · [教程](./TUTORIAL_ZH.md) · [更新日志](./CHANGELOG.md)
+[安装](#-安装) · [功能](#-亮点) · [用法](#-快速开始) · [教程](./TUTORIAL_ZH.md) · [更新日志](../../CHANGELOG.md)
 
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/releases/latest">
-  <img src="./assets/btn-download.svg" height="52" alt="下载最新版本">
+  <img src="../../assets/btn-download.svg" height="52" alt="下载最新版本">
 </a>
 <a href="./TUTORIAL_ZH.md">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-tutorial-dark.svg">
-    <img src="./assets/btn-tutorial.svg" height="52" alt="阅读教程">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-tutorial-dark.svg">
+    <img src="../../assets/btn-tutorial.svg" height="52" alt="阅读教程">
   </picture>
 </a>
 
@@ -64,8 +64,8 @@
 
 | 版本 | 文件 | 是什么 |
 |---|---|---|
-| **v2** | [`instadm-scraper-v2.js`](./instadm-scraper-v2.js) | 当前版本。浮层界面、媒体捕获、ZIP 导出、语音转写。 |
-| **v1** | [`instadm-scraper.js`](./instadm-scraper.js) | 最初的版本。只有控制台输出、文本导出，342 行。留给想要一个能从头读到尾的小东西的人。 |
+| **v2** | [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) | 当前版本。浮层界面、媒体捕获、ZIP 导出、语音转写。 |
+| **v1** | [`instadm-scraper.js`](../../src/core/instadm-scraper.js) | 最初的版本。只有控制台输出、文本导出，342 行。留给想要一个能从头读到尾的小东西的人。 |
 
 <details>
 <summary><b>更想用克隆？</b></summary>
@@ -85,7 +85,7 @@ git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 1. 在桌面端打开 [www.instagram.com](https://www.instagram.com/) 并登录。
 2. **打开你要保存的那个私信会话。** 脚本读取的是当前显示在屏幕上的会话，所以这一步不是可选的。
 3. 打开控制台。Chrome 和 Edge 按 `F12` 或 `Ctrl + Shift + J`，Firefox 按 `Ctrl + Shift + K`。Mac 上按 `Cmd + Option + J`。
-4. 把 [`instadm-scraper-v2.js`](./instadm-scraper-v2.js) 整个粘贴进去，回车。
+4. 把 [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) 整个粘贴进去，回车。
 5. 界面出现。启动扫描，等它沿着会话往回走完，然后选择导出格式。
 
 > **如果你看到 "Conversation container not found"，说明你不在会话里面。** 打开收件箱是不够的。先点进具体的那个会话，等消息渲染出来，然后再粘贴脚本。
@@ -113,9 +113,9 @@ git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 ## 📖 文档
 
 - [**教程**](./TUTORIAL_ZH.md) - 捕获、发送者识别、语音转写和 ZIP 引擎实际是怎么工作的
-- [**更新日志**](./CHANGELOG.md) - 每个版本改了什么
-- [**参与贡献**](./CONTRIBUTING.md) - 如何提交修改
-- [**安全**](./SECURITY.md) - 如何私下报告漏洞
+- [**更新日志**](../../CHANGELOG.md) - 每个版本改了什么
+- [**参与贡献**](../../CONTRIBUTING.md) - 如何提交修改
+- [**安全**](../../SECURITY.md) - 如何私下报告漏洞
 
 ---
 
@@ -167,19 +167,19 @@ Instagram 会随着滚动把消息卸载掉，所以扫描必须沿着会话往�
 
 ## 🤝 参与贡献
 
-欢迎贡献。请先阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 和 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)。提交贡献即表示你同意以 AGPL-3.0 许可你的成果。
+欢迎贡献。请先阅读 [CONTRIBUTING.md](../../CONTRIBUTING.md) 和 [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md)。提交贡献即表示你同意以 AGPL-3.0 许可你的成果。
 
 <div align="center">
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/issues/new?template=bug_report.yml">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-report-bug-dark.svg">
-    <img src="./assets/btn-report-bug.svg" height="52" alt="报告问题">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-report-bug-dark.svg">
+    <img src="../../assets/btn-report-bug.svg" height="52" alt="报告问题">
   </picture>
 </a>
 <a href="https://github.com/Miabeyefendi/IG-DMKeep/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-star-dark.svg">
-    <img src="./assets/btn-star.svg" height="52" alt="给这个仓库点星">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/btn-star-dark.svg">
+    <img src="../../assets/btn-star.svg" height="52" alt="给这个仓库点星">
   </picture>
 </a>
 </div>
@@ -188,16 +188,16 @@ Instagram 会随着滚动把消息卸载掉，所以扫描必须沿着会话往�
 
 ## 🛡️ 安全
 
-发现漏洞了？不要公开提 issue。请按 [SECURITY.md](./SECURITY.md) 中的私密流程处理。
+发现漏洞了？不要公开提 issue。请按 [SECURITY.md](../../SECURITY.md) 中的私密流程处理。
 
 ---
 
 ## 📜 许可证
 
-IG-DMKeep 依据 **GNU Affero General Public License v3.0 (AGPL-3.0)** 授权，并附带 [NOTICE](./NOTICE) 文件中的补充条款。简单说：
+IG-DMKeep 依据 **GNU Affero General Public License v3.0 (AGPL-3.0)** 授权，并附带 [NOTICE](../../NOTICE) 文件中的补充条款。简单说：
 
 - 只要你把完整源代码继续以 AGPL-3.0 提供出去（包括任何托管、SaaS 或网络形式的使用，见 AGPL 第 13 条），并保留下面的作者署名，你就可以**免费**使用、研究、修改、再分发本软件，甚至用它赚钱。
-- 若要把本作品用于闭源或专有产品，或作为闭源 SaaS 运行，你需要一份**单独的书面商业许可**，其中可能包含分成或版税。见 [NOTICE](./NOTICE) 第 8 节，并与我联系。
+- 若要把本作品用于闭源或专有产品，或作为闭源 SaaS 运行，你需要一份**单独的书面商业许可**，其中可能包含分成或版税。见 [NOTICE](../../NOTICE) 第 8 节，并与我联系。
 
 ### 署名（强制）
 
@@ -207,7 +207,7 @@ IG-DMKeep 依据 **GNU Affero General Public License v3.0 (AGPL-3.0)** 授权，
 
 ### 免责声明
 
-本软件按"原样"提供，不含任何形式的担保。你完全自担风险运行它，并对自己的使用独自负责，包括遵守它所交互的任何第三方平台的服务条款，尤其是 Instagram。Instagram 与本项目没有关联，也未为其背书；其名称和商标归其所有者。在适用法律允许的最大范围内，作者对账号封禁、数据丢失或任何其他损害不承担责任。完整条款见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE) 文件。
+本软件按"原样"提供，不含任何形式的担保。你完全自担风险运行它，并对自己的使用独自负责，包括遵守它所交互的任何第三方平台的服务条款，尤其是 Instagram。Instagram 与本项目没有关联，也未为其背书；其名称和商标归其所有者。在适用法律允许的最大范围内，作者对账号封禁、数据丢失或任何其他损害不承担责任。完整条款见 [LICENSE](../../LICENSE) 与 [NOTICE](../../NOTICE) 文件。
 
 ---
 
@@ -218,7 +218,7 @@ IG-DMKeep 依据 **GNU Affero General Public License v3.0 (AGPL-3.0)** 授权，
 
 <div align="center">
 <br/>
-<img src="./assets/divider.svg" width="100%" height="3" alt="">
+<img src="../../assets/divider.svg" width="100%" height="3" alt="">
 <br/>
 <sub>由 <b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b> 制作</sub>
 </div>

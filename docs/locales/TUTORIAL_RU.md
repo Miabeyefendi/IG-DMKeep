@@ -4,9 +4,9 @@
 
 **v2.0.0 · Последнее обновление 2026-08-18**
 
-[English](./TUTORIAL.md) · [Türkçe](./TUTORIAL_TR.md) · [Español](./TUTORIAL_ES.md) · [简体中文](./TUTORIAL_ZH.md) · **Русский**
+[English](../guides/TUTORIAL.md) · [Türkçe](./TUTORIAL_TR.md) · [Español](./TUTORIAL_ES.md) · [简体中文](./TUTORIAL_ZH.md) · **Русский**
 
-[Назад к README](./README_RU.md) · [Изменения](./CHANGELOG.md)
+[Назад к README](./README_RU.md) · [Изменения](../../CHANGELOG.md)
 
 </div>
 
@@ -234,7 +234,7 @@ Instagram предлагает выгрузку данных, но приход�
 ---
 
 <div align="center">
-<img src="./assets/divider.svg" width="100%" height="3" alt="">
+<img src="../../assets/divider.svg" width="100%" height="3" alt="">
 <br/>
 <sub>Сделано <b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b> · <a href="./README_RU.md">Назад к README</a></sub>
 </div>

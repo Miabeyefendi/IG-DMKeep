@@ -4,9 +4,9 @@
 
 **v2.0.0 · Última actualización 2026-08-18**
 
-[English](./TUTORIAL.md) · [Türkçe](./TUTORIAL_TR.md) · **Español** · [简体中文](./TUTORIAL_ZH.md) · [Русский](./TUTORIAL_RU.md)
+[English](../guides/TUTORIAL.md) · [Türkçe](./TUTORIAL_TR.md) · **Español** · [简体中文](./TUTORIAL_ZH.md) · [Русский](./TUTORIAL_RU.md)
 
-[Volver al README](./README_ES.md) · [Cambios](./CHANGELOG.md)
+[Volver al README](./README_ES.md) · [Cambios](../../CHANGELOG.md)
 
 </div>
 
@@ -234,7 +234,7 @@ No. La conversación se renderiza de otra forma y los selectores no aplican.
 ---
 
 <div align="center">
-<img src="./assets/divider.svg" width="100%" height="3" alt="">
+<img src="../../assets/divider.svg" width="100%" height="3" alt="">
 <br/>
 <sub>Creado por <b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b> · <a href="./README_ES.md">Volver al README</a></sub>
 </div>

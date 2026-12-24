@@ -4,9 +4,9 @@
 
 **v2.0.0 · Son güncelleme 2026-08-18**
 
-[English](./TUTORIAL.md) · **Türkçe** · [Español](./TUTORIAL_ES.md) · [简体中文](./TUTORIAL_ZH.md) · [Русский](./TUTORIAL_RU.md)
+[English](../guides/TUTORIAL.md) · **Türkçe** · [Español](./TUTORIAL_ES.md) · [简体中文](./TUTORIAL_ZH.md) · [Русский](./TUTORIAL_RU.md)
 
-[README'ye dön](./README_TR.md) · [Değişiklikler](./CHANGELOG.md)
+[README'ye dön](./README_TR.md) · [Değişiklikler](../../CHANGELOG.md)
 
 </div>
 
@@ -234,7 +234,7 @@ Hayır. Konuşma farklı işleniyor ve seçiciler geçerli olmuyor.
 ---
 
 <div align="center">
-<img src="./assets/divider.svg" width="100%" height="3" alt="">
+<img src="../../assets/divider.svg" width="100%" height="3" alt="">
 <br/>
 <sub><b><a href="https://github.com/Miabeyefendi">Miabeyefendi</a></b> tarafından yapıldı · <a href="./README_TR.md">README'ye dön</a></sub>
 </div>
