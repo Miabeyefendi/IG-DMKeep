@@ -2,7 +2,7 @@
 
 # 📖 IG-DMKeep Tutorial
 
-**v2.0.0 · Last updated 2026-08-18**
+**v3.1.0 · Last updated 2026-12-27**
 
 **English** · [Türkçe](../locales/TUTORIAL_TR.md) · [Español](../locales/TUTORIAL_ES.md) · [简体中文](../locales/TUTORIAL_ZH.md) · [Русский](../locales/TUTORIAL_RU.md)
 
@@ -50,7 +50,7 @@ logged into, and writes it out in a shape you can actually use.
   network hooks (fetch / XHR / PerformanceObserver)
         |                          direct media URLs the DOM never shows
         v
-  merge by message id
+  merge by page element
         |
         +--> JSON        structured, for processing
         +--> TXT         plain, for reading
@@ -67,8 +67,9 @@ generates and keep the URLs that go past.
 
 | Path | What it is |
 |---|---|
-| `instadm-scraper-v2.js` | The current tool, 3700 lines, everything described here |
-| `instadm-scraper.js` | The original 342-line version, console output and text export |
+| `src/core/instadm-scraper-v2.js` | The current tool, everything described here. This is the file you paste |
+| `src/core/v2/`, `src/configs/`, `src/utils/`, `src/services/`, `src/assets/` | The parts of v2. `node build.js` joins them into the file above |
+| `src/core/instadm-scraper.js` | The original 342-line version, console output and text export |
 
 ---
 
@@ -99,29 +100,56 @@ once. That is a browser safety feature, not an error from this script.
 
 The overlay panel appears over the page. If instead you see
 `Conversation container not found`, step 2 did not happen: go into the thread
-and try again.
+and try again. If you are already in it, open Selectors, press Pick next to
+Message and click any message.
 
 ### Uninstalling
 
-Reload the page. Nothing is installed and nothing persists.
+Press Close in the panel or reload the page. Nothing is installed. If you taught
+the script any selectors, they stay in the browser's `localStorage` under
+`ig-dmkeep-selectors`; to remove them, press Clear next to each one in the
+Selectors screen.
 
 ---
 
 ## 🖥️ Interface tour
 
 The panel is injected into the page and floats above it. The layout underneath
-is untouched, so Instagram keeps working while the panel is open.
+is untouched, so Instagram keeps working while the panel is open. A menu on the
+left opens four screens, and moves to the bottom in a narrow window. The status
+line and the scan button are at the top of all of them. The panel follows the
+light or dark theme of your computer.
 
 | Area | What it holds |
 |---|---|
-| Scan | Start, progress, and the running message count |
-| Filter | Keyword box, and type filters for images, audio and reels |
-| Timeline | The collected messages, each with a checkbox |
-| Export | Format picker, language picker, media and transcription toggles |
+| Chat | Counts, search, type filter and the collected messages, each with a checkbox |
+| Selectors | What the script found for messages, senders, dates, photos and voice messages, with Pick buttons to correct it |
+| Export | Download buttons, audio to text, link and media options |
+| Settings | Language, version, links |
+
+During a scan the panel shrinks to the corner. The status, the progress and the
+Stop button stay visible.
 
 ---
 
 ## 🧩 Feature reference
+
+### Teaching selectors
+
+**What it does.** When the script cannot find the messages, or mixes them up,
+you show it which part of the page is what.
+
+**How it works.** In the Selectors screen, press Pick on a row and click that
+part in the chat. The script works out a selector, frames everything on the page
+that matches and writes how many it found. If one is left without a frame, click
+it too, or press Try another match. After Use this, the selector is kept in that
+browser and comes before the automatic search. Esc cancels. Copy settings gives
+you what you taught as JSON, and someone with the same layout can load it with
+Paste settings.
+
+**Limits.** You can only click what is on screen. If Instagram changes the
+layout, a taught selector stops matching, its row shows 0, and you have to pick
+again.
 
 ### Media capture and the hook system
 
@@ -145,14 +173,14 @@ is one reason the scan walks the thread rather than reading what is on screen.
 **What it does.** Decides, for each message, whether you sent it or the other
 person did.
 
-**How it works.** Instagram does not label this in a way that survives its own
-redesigns, so direction is inferred from layout and structural position rather
-than from a class name that changes every few months. Messages are grouped by
-run, because a block of consecutive messages from one person shares its
-direction.
+**How it works.** Instagram puts the author's username in the labels of the
+buttons next to each message. The script reads it from there in any page
+language, or from the profile link, and works out which name is yours from the
+side the messages are on. Without a label it goes by the layout alone.
 
-**Limits.** Group threads with several participants are harder than one to one
-conversations, and unusual message types can be misattributed.
+**Limits.** Group chats show the name, one to one chats show Received and Sent.
+A message with no label and no profile link gets no name; in that case teach the
+script Sender in the Selectors screen.
 
 ### Voice message transcription
 
@@ -182,32 +210,24 @@ can run into browser memory limits; export in sections if that happens.
 
 ## ⚙️ Configuration reference
 
-### Export
-
-| Option | Values | Effect |
+| Group | Option | What it does |
 |---|---|---|
-| Format | JSON, TXT, Markdown, ZIP | Output shape. ZIP is the only one that includes media files. |
-| Selection | All, or ticked messages | Export everything, or just what you selected |
-| Language | English, Turkish, Spanish | Language of the headers written into the file |
-
-### Filter
-
-| Option | Effect |
-|---|---|
-| Keyword | Show only messages containing the text |
-| Type | Narrow to images only, audio only, or reels only |
-
-### Media
-
-| Option | Effect |
-|---|---|
-| Download media | Fetch the real files and include them in the ZIP |
-| Transcription | Collect Instagram's transcripts for voice messages |
+| Chat | Search | Shows only messages containing a word or link |
+| Chat | Type | Everything, messages, images, audio or reels |
+| Chat | Checkboxes | Tick messages to export only those. With none ticked, the whole conversation is exported |
+| Selectors | Pick | Teaches the script a message, sender, date, photo, voice message or the message list by clicking it |
+| Selectors | Copy settings, Paste settings | Moves what you taught to another browser or person as JSON |
+| Export | Download JSON, TXT, MD, ZIP | Saves the file. ZIP also packs the media files |
+| Export | Audio to Text | Collects Instagram's transcripts for voice messages |
+| Export | Options | Which links go into the export, and whether media files are downloaded into the ZIP |
+| Settings | Language | English, Turkish or Spanish, for the panel and the headers in the export |
 
 ### Where anything is stored
 
-Nowhere. Nothing is written outside the export file your browser saves, and
-nothing is kept between runs. Reloading the page ends everything.
+Your messages, nowhere. Nothing is written outside the export file your browser
+saves, and reloading the page discards what was collected. The only thing that
+stays is the selectors, if you taught any: `ig-dmkeep-selectors` in
+`localStorage`. It holds no messages and no names, only CSS selectors.
 
 ---
 
@@ -218,15 +238,23 @@ nothing is kept between runs. Reloading the page ends everything.
 **Cause.** The script found no rendered conversation. Being logged in, or
 sitting on the inbox list, is not enough.
 **Fix.** Click into the thread, wait until messages are visible, then paste. If
-the thread is open and the error persists, Instagram has changed its markup;
-open an issue with your browser and version.
+the thread is open and the error persists, press Pick next to Message in the
+Selectors screen and click any message. If that does not help either, open an
+issue with your browser and version.
 
 ### Old messages are missing from the export
 
 **Cause.** Instagram unloads messages from the page as you scroll, so they are
 not in the DOM to be read.
 **Fix.** Let the scan run to completion. It walks the thread backwards on
-purpose. Long conversations take time.
+purpose. Long conversations take time. When the status line says the beginning
+or the end may be missing, press Rescan.
+
+### Messages are missing or mixed up, or the sender is wrong
+
+**Cause.** Instagram gives your account a layout the script does not know.
+**Fix.** In the Selectors screen, press Pick on the row that is wrong, click that
+part in the chat, then press Rescan.
 
 ### Media is missing, or the ZIP has fewer files than expected
 
@@ -268,7 +296,7 @@ Because 342 lines can be read in one sitting and verified by eye. Some people
 would rather audit a small script than trust a large one.
 
 **Does it work on the mobile site?**
-No. The conversation is rendered differently and the selectors do not apply.
+No. The conversation is rendered differently there and it has not been tested.
 
 ---
 

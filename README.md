@@ -42,8 +42,15 @@
 - **Voice messages as text** - a dedicated mode collects Instagram's own transcripts for voice notes so the export is searchable.
 - **Filter and search before exporting** - find messages by keyword, or narrow the timeline to images, audio or reels only.
 - **Export a selection, not just everything** - tick the messages you actually want.
-- **Output in your language** - the export headers follow your language choice, so a Turkish export reads `Gönderilen:` rather than `Sent:`.
+- **Output in your language** - the export headers follow your language choice, so a Turkish export reads `Giden:` rather than `Sent:`.
 - **Survives virtual scrolling** - Instagram unloads messages as you scroll; the scan is built around that instead of fighting it.
+- **You can show it your layout** - Instagram serves different markup to different accounts. If messages are missing, press Pick, click a message in your chat, and the script works out the selector and remembers it in that browser.
+- **Names in group chats** - each message carries the username of whoever wrote it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./design/screenshots/panel-dark.png">
+  <img src="./design/screenshots/panel-light.png" width="100%" alt="The panel after scanning a made-up chat">
+</picture>
 
 ---
 
@@ -74,7 +81,7 @@
 git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 ```
 
-No build step and no dependencies.
+Nothing to install and nothing to build: the file is ready to paste. If you want to change v2, edit the parts under `src/` and run `node build.js`, which joins them into that one file. It needs Node and no packages.
 
 </details>
 
@@ -86,9 +93,9 @@ No build step and no dependencies.
 2. **Open the DM thread you want to save.** The script reads the conversation that is currently on screen, so this step is not optional.
 3. Open the console. `F12` or `Ctrl + Shift + J` on Chrome and Edge, `Ctrl + Shift + K` on Firefox. On a Mac, `Cmd + Option + J`.
 4. Paste [`instadm-scraper-v2.js`](./src/core/instadm-scraper-v2.js) in full and press Enter.
-5. The overlay appears. Start the scan, wait for it to walk back through the thread, then choose an export format.
+5. The panel appears. Press Start Scan. It shrinks to the corner and walks back to the oldest message; Stop ends it early and keeps what was read. When it opens again, pick a format under Export.
 
-> **If you get "Conversation container not found", you are not inside a thread.** Opening the inbox is not enough. Click into the actual conversation first, wait for the messages to render, then paste the script.
+> **If you get "Conversation container not found", you are not inside a thread.** Opening the inbox is not enough. Click into the actual conversation first, wait for the messages to render, then paste the script. If you are inside one and still see it, open Selectors, press Pick next to Message and click any message.
 
 ---
 
@@ -98,13 +105,15 @@ Everything is set in the overlay, nothing is edited in the file.
 
 | Group | Option | What it does |
 |---|---|---|
-| Export | Format | JSON, TXT, Markdown or ZIP |
-| Export | Selection | The whole conversation, or only the messages you tick |
-| Export | Language | Language of the headers written into the export file |
-| Filter | Keyword | Show only messages containing a word or phrase |
-| Filter | Type | Images only, audio only, or reels only |
-| Media | Download media | Fetch the actual files and package them into the ZIP |
-| Media | Transcription | Collect Instagram's transcripts for voice messages |
+| Chat | Search | Shows only messages containing a word or link |
+| Chat | Type | Everything, messages, images, audio or reels |
+| Chat | Checkboxes | Tick messages to export only those. With none ticked, the whole conversation is exported |
+| Selectors | Pick | Teaches the script a message, sender, date, photo, voice message or the message list by clicking it |
+| Selectors | Copy settings, Paste settings | Moves what you taught to another browser or person as JSON |
+| Export | Download JSON, TXT, MD, ZIP | Saves the file. ZIP also packs the media files |
+| Export | Audio to Text | Collects Instagram's transcripts for voice messages |
+| Export | Options | Which links go into the export, and whether media files are downloaded into the ZIP |
+| Settings | Language | English, Turkish or Spanish, for the panel and the headers in the export |
 
 How each of these works underneath, and what to do when one of them misbehaves, is in the [tutorial](./docs/guides/TUTORIAL.md).
 
@@ -124,7 +133,7 @@ How each of these works underneath, and what to do when one of them misbehaves, 
 <details>
 <summary><b>"Conversation container not found. Open a DM thread first."</b></summary>
 
-The script did not find a rendered conversation on the page. Being logged in or sitting on the inbox list is not enough. Open the specific thread, wait until the messages are visible, and only then paste the script. If the thread is open and you still see this, Instagram has changed its markup; open an issue with your browser version.
+The script did not find a rendered conversation on the page. Being logged in or sitting on the inbox list is not enough. Open the specific thread, wait until the messages are visible, and only then paste the script. If the thread is open and you still see this, your account has a layout the script does not know: open Selectors, press Pick next to Message and click any message. If that does not help either, open an issue with your browser version.
 
 </details>
 
@@ -152,7 +161,7 @@ Because it downloads the actual media files one by one and packages them in the 
 <details>
 <summary><b>Some old messages are missing.</b></summary>
 
-Instagram unloads messages as you scroll, so the scan has to walk back through the thread to bring them into the page. Let it finish. On very long conversations this takes a while.
+Instagram unloads messages as you scroll, so the scan has to walk back through the thread to bring them into the page. Let it finish. On very long conversations this takes a while. When the status line says the beginning or the end may be missing, press Rescan.
 
 </details>
 

@@ -42,8 +42,15 @@
 - **Sesli mesajlar metin olarak** - özel bir mod, Instagram'ın kendi transkriptlerini toplar, böylece dışa aktarma aranabilir olur.
 - **Dışa aktarmadan önce filtrele ve ara** - anahtar kelimeyle mesaj bul, veya zaman çizelgesini yalnızca görsel, ses ya da reels'e daralt.
 - **Hepsini değil, seçtiğini aktar** - gerçekten istediğin mesajları işaretle.
-- **Çıktı senin dilinde** - dışa aktarma başlıkları dil seçimini izler; Türkçe bir çıktı `Sent:` değil `Gönderilen:` yazar.
+- **Çıktı senin dilinde** - dışa aktarma başlıkları dil seçimini izler; Türkçe bir çıktı `Sent:` değil `Giden:` yazar.
 - **Sanal kaydırmayla başa çıkar** - Instagram sen kaydırdıkça mesajları bellekten atar; tarama bununla savaşmak yerine buna göre kurulmuştur.
+- **Kendi düzenini gösterebilirsin** - Instagram her hesaba aynı sayfa yapısını vermiyor. Mesajlar eksikse Seç düğmesine basıp sohbetindeki bir mesaja tıkla; script seçiciyi çıkarır ve o tarayıcıda hatırlar.
+- **Grup sohbetlerinde isimler** - her mesajda yazanın kullanıcı adı durur.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../design/screenshots/panel-dark.png">
+  <img src="../../design/screenshots/panel-light.png" width="100%" alt="Uydurma bir sohbet tarandıktan sonra panel">
+</picture>
 
 ---
 
@@ -74,7 +81,7 @@
 git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 ```
 
-Derleme adımı yok, bağımlılık yok.
+Kurulacak ya da derlenecek bir şey yok, dosya yapıştırılmaya hazır. v2'yi değiştirmek istersen `src/` altındaki parçaları düzenleyip `node build.js` çalıştır, hepsini o tek dosyada birleştirir. Node yeter, paket istemez.
 
 </details>
 
@@ -86,9 +93,9 @@ Derleme adımı yok, bağımlılık yok.
 2. **Kaydetmek istediğin DM sohbetini aç.** Script ekranda açık olan konuşmayı okur, yani bu adım isteğe bağlı değil.
 3. Konsolu aç. Chrome ve Edge'de `F12` veya `Ctrl + Shift + J`, Firefox'ta `Ctrl + Shift + K`. Mac'te `Cmd + Option + J`.
 4. [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) dosyasının tamamını yapıştır ve Enter'a bas.
-5. Arayüz belirir. Taramayı başlat, sohbette geriye doğru yürümesini bekle, sonra bir dışa aktarma biçimi seç.
+5. Panel açılır. Taramayı Başlat'a bas. Panel köşeye küçülür ve en eski mesaja kadar gider; Durdur erken bitirir, o ana kadar okunanlar kalır. Panel yeniden açılınca Dışa Aktar ekranından biçimi seç.
 
-> **"Conversation container not found" hatası alıyorsan bir sohbetin içinde değilsin.** Gelen kutusunu açmak yetmez. Önce sohbetin kendisine tıkla, mesajlar görünene kadar bekle, sonra scripti yapıştır.
+> **"Conversation container not found" hatası alıyorsan bir sohbetin içinde değilsin.** Gelen kutusunu açmak yetmez. Önce sohbetin kendisine tıkla, mesajlar görünene kadar bekle, sonra scripti yapıştır. Sohbetin içindeyken de çıkıyorsa Seçiciler'i aç, Mesaj satırındaki Seç'e bas ve herhangi bir mesaja tıkla.
 
 ---
 
@@ -98,13 +105,15 @@ Her şey arayüzden ayarlanır, dosyada hiçbir şey düzenlenmez.
 
 | Grup | Seçenek | Ne yapar |
 |---|---|---|
-| Export | Format | JSON, TXT, Markdown veya ZIP |
-| Export | Selection | Tüm konuşma, veya yalnızca işaretlediğin mesajlar |
-| Export | Language | Dışa aktarma dosyasına yazılan başlıkların dili |
-| Filter | Keyword | Yalnızca belirli bir kelime veya ifadeyi içeren mesajlar |
-| Filter | Type | Yalnızca görsel, yalnızca ses, veya yalnızca reels |
-| Media | Download media | Gerçek dosyaları indir ve ZIP içine paketle |
-| Media | Transcription | Sesli mesajlar için Instagram transkriptlerini topla |
+| Sohbet | Arama | Yalnız içinde o kelime ya da bağlantı geçen mesajları gösterir |
+| Sohbet | Tür | Her şey, mesajlar, görseller, sesler ya da reels |
+| Sohbet | Onay kutuları | Yalnız işaretlediğin mesajlar aktarılır. Hiçbiri işaretli değilse bütün sohbet aktarılır |
+| Seçiciler | Seç | Mesajı, göndereni, tarihi, fotoğrafı, sesli mesajı ya da mesaj listesini tıklayarak scripte öğretir |
+| Seçiciler | Ayarı kopyala, Ayar yapıştır | Öğrettiklerini JSON olarak başka tarayıcıya ya da kişiye taşır |
+| Dışa Aktar | JSON, TXT, MD, ZIP İndir | Dosyayı kaydeder. ZIP medya dosyalarını da paketler |
+| Dışa Aktar | Sesleri Yazıya Çevir | Sesli mesajlar için Instagram transkriptlerini toplar |
+| Dışa Aktar | Seçenekler | Hangi bağlantıların çıktıya gireceği ve medyanın ZIP'e indirilip indirilmeyeceği |
+| Ayarlar | Dil | Panelin ve çıktıdaki başlıkların dili: Türkçe, İngilizce ya da İspanyolca |
 
 Bunların arka planda nasıl çalıştığı ve biri aksadığında ne yapılacağı [rehberde](./TUTORIAL_TR.md).
 
@@ -124,7 +133,7 @@ Bunların arka planda nasıl çalıştığı ve biri aksadığında ne yapılaca
 <details>
 <summary><b>"Conversation container not found. Open a DM thread first."</b></summary>
 
-Script sayfada işlenmiş bir konuşma bulamadı. Giriş yapmış olmak veya gelen kutusu listesinde durmak yetmiyor. İlgili sohbeti aç, mesajlar görünene kadar bekle, ancak ondan sonra scripti yapıştır. Sohbet açıkken de bu hatayı alıyorsan Instagram işaretlemesini değiştirmiş demektir; tarayıcı sürümünle birlikte bir issue aç.
+Script sayfada işlenmiş bir konuşma bulamadı. Giriş yapmış olmak veya gelen kutusu listesinde durmak yetmiyor. İlgili sohbeti aç, mesajlar görünene kadar bekle, ancak ondan sonra scripti yapıştır. Sohbet açıkken de bu hatayı alıyorsan hesabında scriptin tanımadığı bir düzen var: Seçiciler'i aç, Mesaj satırındaki Seç'e bas ve herhangi bir mesaja tıkla. O da olmazsa tarayıcı sürümünle birlikte bir issue aç.
 
 </details>
 
@@ -152,7 +161,7 @@ Hayır. Script yalnızca senin giriş yapmış oturumunun zaten gösterebildiği
 <details>
 <summary><b>Bazı eski mesajlar eksik.</b></summary>
 
-Instagram sen kaydırdıkça mesajları bellekten atıyor, bu yüzden taramanın onları sayfaya geri getirmek için sohbette geriye yürümesi gerekiyor. Bitmesini bekle. Çok uzun konuşmalarda bu zaman alır.
+Instagram sen kaydırdıkça mesajları bellekten atıyor, bu yüzden taramanın onları sayfaya geri getirmek için sohbette geriye yürümesi gerekiyor. Bitmesini bekle. Çok uzun konuşmalarda bu zaman alır. Durum satırı baş tarafın ya da sonun eksik olabileceğini söylüyorsa Yeniden Tara'ya bas.
 
 </details>
 

@@ -2,7 +2,7 @@
 
 # 📖 IG-DMKeep Rehberi
 
-**v2.0.0 · Son güncelleme 2026-08-18**
+**v3.1.0 · Son güncelleme 2026-12-27**
 
 [English](../guides/TUTORIAL.md) · **Türkçe** · [Español](./TUTORIAL_ES.md) · [简体中文](./TUTORIAL_ZH.md) · [Русский](./TUTORIAL_RU.md)
 
@@ -46,7 +46,7 @@ Instagram sana bir veri indirme seçeneği sunuyor, ama gelen arşiv okumak içi
   ag kancalari (fetch / XHR / PerformanceObserver)
         |                          DOM'un hic gostermedigi dogrudan medya URL'leri
         v
-  mesaj kimligine gore birlestirme
+  sayfadaki ogeye gore birlestirme
         |
         +--> JSON        yapili, islemek icin
         +--> TXT         duz, okumak icin
@@ -60,8 +60,9 @@ Instagram sana bir veri indirme seçeneği sunuyor, ama gelen arşiv okumak içi
 
 | Yol | Nedir |
 |---|---|
-| `instadm-scraper-v2.js` | Güncel araç, 3700 satır, burada anlatılan her şey |
-| `instadm-scraper.js` | İlk sürüm, 342 satır, konsol çıktısı ve metin dışa aktarma |
+| `src/core/instadm-scraper-v2.js` | Güncel araç, burada anlatılan her şey. Yapıştırılan dosya bu |
+| `src/core/v2/`, `src/configs/`, `src/utils/`, `src/services/`, `src/assets/` | v2'nin parçaları. `node build.js` hepsini yukarıdaki dosyada birleştirir |
+| `src/core/instadm-scraper.js` | İlk sürüm, 342 satır, konsol çıktısı ve metin dışa aktarma |
 
 ---
 
@@ -85,28 +86,38 @@ Bazı tarayıcılar sen bir kez `allow pasting` yazana kadar konsola yapıştır
 
 ### Çalıştığını doğrulama
 
-Panel sayfanın üstünde belirir. Bunun yerine `Conversation container not found` görüyorsan 2. adım gerçekleşmemiş demektir: sohbetin içine gir ve tekrar dene.
+Panel sayfanın üstünde belirir. Bunun yerine `Conversation container not found` görüyorsan 2. adım gerçekleşmemiş demektir: sohbetin içine gir ve tekrar dene. Sohbetin içindeysen Seçiciler'i aç, Mesaj satırındaki Seç'e bas ve herhangi bir mesaja tıkla.
 
 ### Kaldırma
 
-Sayfayı yenile. Hiçbir şey kurulmuyor ve hiçbir şey kalıcı olmuyor.
+Panelde Kapat'a bas ya da sayfayı yenile. Hiçbir şey kurulmaz. Script'e seçici öğrettiysen tarayıcının `localStorage` alanında `ig-dmkeep-selectors` adıyla kalır; silmek için Seçiciler ekranında her birinin yanındaki Sil'e bas.
 
 ---
 
 ## 🖥️ Arayüz turu
 
-Panel sayfaya enjekte edilir ve üstünde yüzer. Alttaki düzene dokunulmaz, panel açıkken Instagram çalışmaya devam eder.
+Panel sayfaya enjekte edilir ve üstünde yüzer. Alttaki düzene dokunulmaz, panel açıkken Instagram çalışmaya devam eder. Solda dört ekranlı bir menü var, dar pencerede alta iner. Durum yazısı ile tarama düğmesi her ekranda üstte durur. Panel bilgisayarının açık ya da koyu temasını izler.
 
 | Bölge | Ne var |
 |---|---|
-| Scan | Başlat, ilerleme ve anlık mesaj sayacı |
-| Filter | Anahtar kelime kutusu, görsel/ses/reels tür filtreleri |
-| Timeline | Toplanan mesajlar, her birinde bir onay kutusu |
-| Export | Biçim seçici, dil seçici, medya ve transkript anahtarları |
+| Sohbet | Sayılar, arama, tür filtresi ve toplanan mesajlar, her birinde bir onay kutusu |
+| Seçiciler | Scriptin mesaj, gönderen, tarih, fotoğraf ve sesli mesaj için ne bulduğu, düzeltmek için Seç düğmeleri |
+| Dışa Aktar | İndirme düğmeleri, sesleri yazıya çevirme, bağlantı ve medya seçenekleri |
+| Ayarlar | Dil, sürüm, bağlantılar |
+
+Tarama sırasında panel köşeye küçülür; durum, ilerleme ve Durdur düğmesi görünür kalır.
 
 ---
 
 ## 🧩 Özellik referansı
+
+### Seçici öğretme
+
+**Ne yapar.** Script mesajları bulamadığında ya da karıştırdığında ona sayfanın hangi parçasının ne olduğunu gösterirsin.
+
+**Nasıl çalışır.** Seçiciler ekranında bir satırın Seç düğmesine bas ve sohbette o parçaya tıkla. Script ona uyan seçiciyi çıkarır, sayfada eşleşen her parçayı çerçeveler ve kaç tane bulduğunu yazar. Çerçevesiz kalan bir parça varsa ona da tıkla, ya da Başka eşleşme dene'ye bas. Bunu kullan dediğinde seçici o tarayıcıda saklanır ve otomatik aramadan önce gelir. Vazgeçmek için Esc yeter. Ayarı kopyala, öğrettiklerini JSON olarak verir; aynı düzene sahip biri onu Ayar yapıştır ile kullanabilir.
+
+**Sınırları.** Yalnız ekranda olan parçaya tıklanabilir. Instagram düzeni değiştirirse öğretilen seçici boşa çıkar, satırda 0 yazar ve yeniden seçmek gerekir.
 
 ### Medya yakalama ve kanca sistemi
 
@@ -120,9 +131,9 @@ Panel sayfaya enjekte edilir ve üstünde yüzer. Alttaki düzene dokunulmaz, pa
 
 **Ne yapar.** Her mesaj için, onu senin mi karşı tarafın mı gönderdiğine karar verir.
 
-**Nasıl çalışır.** Instagram bunu kendi yeniden tasarımlarından sağ çıkacak biçimde etiketlemiyor, bu yüzden yön; birkaç ayda bir değişen bir class adından değil, yerleşimden ve yapısal konumdan çıkarılıyor. Mesajlar seri halinde gruplanıyor, çünkü aynı kişiden gelen ardışık mesaj bloğu aynı yönü paylaşır.
+**Nasıl çalışır.** Instagram mesajın yanındaki düğmelerin etiketine yazanın kullanıcı adını koyar. Script bu adı sayfanın dili ne olursa olsun oradan ya da profil bağlantısından okur, sonra mesajın hangi tarafta durduğuna bakarak hangi adın sana ait olduğunu çıkarır. Etiket yoksa yalnız yerleşime bakar.
 
-**Sınırları.** Birden fazla katılımcılı grup sohbetleri, birebir konuşmalara göre daha zor; alışılmadık mesaj türleri yanlış atfedilebilir.
+**Sınırları.** Grup sohbetinde ad yazar, birebir sohbette Gelen ve Giden yazar. Etiketi de profil bağlantısı da olmayan mesajda ad çıkmaz; o zaman Seçiciler ekranından Gönderen'i öğret.
 
 ### Sesli mesaj transkripti
 
@@ -144,31 +155,21 @@ Panel sayfaya enjekte edilir ve üstünde yüzer. Alttaki düzene dokunulmaz, pa
 
 ## ⚙️ Yapılandırma referansı
 
-### Export
-
-| Seçenek | Değerler | Etkisi |
+| Grup | Seçenek | Ne yapar |
 |---|---|---|
-| Format | JSON, TXT, Markdown, ZIP | Çıktı biçimi. Medya dosyalarını içeren tek seçenek ZIP. |
-| Selection | Tümü, veya işaretlenen mesajlar | Her şeyi ya da yalnızca seçtiğini aktar |
-| Language | İngilizce, Türkçe, İspanyolca | Dosyaya yazılan başlıkların dili |
-
-### Filter
-
-| Seçenek | Etkisi |
-|---|---|
-| Keyword | Yalnızca metni içeren mesajları göster |
-| Type | Yalnızca görsel, yalnızca ses veya yalnızca reels |
-
-### Media
-
-| Seçenek | Etkisi |
-|---|---|
-| Download media | Gerçek dosyaları çek ve ZIP'e dahil et |
-| Transcription | Sesli mesajlar için Instagram transkriptlerini topla |
+| Sohbet | Arama | Yalnız içinde o kelime ya da bağlantı geçen mesajları gösterir |
+| Sohbet | Tür | Her şey, mesajlar, görseller, sesler ya da reels |
+| Sohbet | Onay kutuları | Yalnız işaretlediğin mesajlar aktarılır. Hiçbiri işaretli değilse bütün sohbet aktarılır |
+| Seçiciler | Seç | Mesajı, göndereni, tarihi, fotoğrafı, sesli mesajı ya da mesaj listesini tıklayarak scripte öğretir |
+| Seçiciler | Ayarı kopyala, Ayar yapıştır | Öğrettiklerini JSON olarak başka tarayıcıya ya da kişiye taşır |
+| Dışa Aktar | JSON, TXT, MD, ZIP İndir | Dosyayı kaydeder. ZIP medya dosyalarını da paketler |
+| Dışa Aktar | Sesleri Yazıya Çevir | Sesli mesajlar için Instagram transkriptlerini toplar |
+| Dışa Aktar | Seçenekler | Hangi bağlantıların çıktıya gireceği ve medyanın ZIP'e indirilip indirilmeyeceği |
+| Ayarlar | Dil | Panelin ve çıktıdaki başlıkların dili: Türkçe, İngilizce ya da İspanyolca |
 
 ### Hiçbir şeyin saklandığı yer
 
-Hiçbir yer. Tarayıcının kaydettiği dışa aktarma dosyası dışında hiçbir şey yazılmaz ve çalıştırmalar arasında hiçbir şey tutulmaz. Sayfayı yenilemek her şeyi bitirir.
+Mesajların hiçbir yerde. Tarayıcının kaydettiği dışa aktarma dosyası dışında bir yere yazılmaz, sayfa yenilenince toplananlar gider. Kalan tek şey, öğrettiysen seçiciler: `localStorage` içinde `ig-dmkeep-selectors`. İçinde mesaj ya da ad yoktur, yalnız CSS seçicisi vardır.
 
 ---
 
@@ -177,12 +178,17 @@ Hiçbir yer. Tarayıcının kaydettiği dışa aktarma dosyası dışında hiçb
 ### "Conversation container not found. Open a DM thread first."
 
 **Sebep.** Script işlenmiş bir konuşma bulamadı. Giriş yapmış olmak ya da gelen kutusu listesinde durmak yetmiyor.
-**Çözüm.** Sohbetin içine tıkla, mesajlar görünene kadar bekle, sonra yapıştır. Sohbet açıkken de hata sürüyorsa Instagram işaretlemesini değiştirmiştir; tarayıcı ve sürümünle bir issue aç.
+**Çözüm.** Sohbetin içine tıkla, mesajlar görünene kadar bekle, sonra yapıştır. Sohbet açıkken de hata sürüyorsa Seçiciler ekranında Mesaj satırındaki Seç'e bas ve herhangi bir mesaja tıkla. O da olmazsa tarayıcı ve sürümünle bir issue aç.
 
 ### Dışa aktarmada eski mesajlar eksik
 
 **Sebep.** Instagram sen kaydırdıkça mesajları sayfadan atıyor, okunacak şekilde DOM'da değiller.
-**Çözüm.** Taramanın bitmesini bekle. Sohbette bilerek geriye yürüyor. Uzun konuşmalar zaman alır.
+**Çözüm.** Taramanın bitmesini bekle. Sohbette bilerek geriye yürüyor. Uzun konuşmalar zaman alır. Durum satırı baş tarafın ya da sonun eksik olabileceğini söylüyorsa Yeniden Tara'ya bas.
+
+### Mesajlar eksik ya da karışık, gönderen yanlış
+
+**Sebep.** Instagram hesabına scriptin tanımadığı bir düzen veriyor.
+**Çözüm.** Seçiciler ekranında yanlış olan satırın Seç düğmesine bas, sohbette o parçaya tıkla, sonra Yeniden Tara.
 
 ### Medya eksik, veya ZIP beklenenden az dosya içeriyor
 
@@ -217,7 +223,7 @@ Hayır. Yalnızca senin giriş yapmış oturumunun zaten gösterebildiğini gör
 Çünkü 342 satır tek oturuşta okunup gözle doğrulanabilir. Bazı insanlar büyük bir scripte güvenmektense küçük olanı denetlemeyi tercih eder.
 
 **Mobil sitede çalışır mı?**
-Hayır. Konuşma farklı işleniyor ve seçiciler geçerli olmuyor.
+Hayır. Konuşma farklı işleniyor, denenmedi.
 
 ---
 

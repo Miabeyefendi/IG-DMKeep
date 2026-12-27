@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IG-DMKeep scan tests</title>
+<!--
+  Scans made-up chats without teaching any selector and compares every message.
+  All names and messages are invented. Run it like selectors.html, one case by hand: scan.html?case=group
+-->
+<style>
+  body { margin: 0; font: 14px sans-serif; background: #fff; color: #111; }
+  #page { display: flex; flex-direction: column; height: 460px; }
+  .scroller { flex: 1; overflow-y: auto; min-height: 0; overflow-anchor: none; }
+  .scroller.reversed { display: flex; flex-direction: column-reverse; }
+  .line { display: flex; align-items: flex-end; padding: 6px 14px; }
+  .line.me { justify-content: flex-end; }
+  .face { width: 28px; margin-right: 8px; }
+  .face img { width: 28px; height: 28px; display: block; }
+  /* Same colour on both sides: chat themes do this, so colour cannot tell who wrote. */
+  .bubble { background: #ddd; border-radius: 16px; padding: 8px 12px; max-width: 320px; }
+  .photo { display: block; width: 236px; height: 132px; }
+  .when { display: block; text-align: center; color: #777; padding: 12px; }
+</style>
+</head>
+<body>
+<div id="page"></div>
+<pre id="result">RUNNING</pre>
+<script>
+const PIXEL = color => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540"><rect width="960" height="540" fill="' + color + '"/></svg>');
+const SPEED = 50;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const ui = selector => document.querySelector(selector);
+const lines = [];
+let failed = 0;
+function check(label, actual, expected) {
+  const a = JSON.stringify(actual), b = JSON.stringify(expected);
+  if (a !== b) failed++;
+  const at = Array.isArray(actual) && Array.isArray(expected) ? expected.findIndex((item, i) => JSON.stringify(item) !== JSON.stringify(actual[i])) : -1;
+  lines.push((a === b ? 'ok    ' : 'FAIL  ') + label + (a === b ? '' :
+    (at >= 0 || Array.isArray(actual) ? '\n      ' + actual.length + ' of ' + expected.length + ', first difference at ' + at : '') +
+    '\n      got      ' + a.slice(0, 300) + '\n      expected ' + b.slice(0, 300)));
+}
+
+const ENGLISH = ['React to message from NAME', 'Reply to message from NAME', 'See more options for message from NAME'];
+const TURKISH = ['NAME kullanıcısından gelen mesaja ifade bırak', 'NAME kullanıcısından gelen mesajı yanıtla', 'NAME kullanıcısından gelen mesaj için diğer seçenekler'];
+
+function rowHtml(item, options) {
+  if (item.date) return '<div><span class="when" dir="auto">' + item.date + '</span></div>';
+  const me = item.from === 'me.test';
+  const inner = item.photo
+    ? '<div role="button" tabindex="0"><img class="photo" alt="" src="' + PIXEL(item.photo) + '"></div>'
+    : item.voice
+      ? '<div role="presentation" class="bubble"><div role="button" aria-label="Play">&#9654;</div><span dir="auto">' + item.voice + '</span></div>'
+      : '<div role="presentation" class="bubble"><span dir="auto"><div dir="auto">' + item.text + '</div></span></div>';
+  // Like the real page, only the last message of a run has the profile picture.
+  const face = me ? '' : '<div class="face">' + (item.face ? '<a href="/' + item.from + '"><img alt="" src="' + PIXEL('gray') + '"></a>' : '') + '</div>';
+  const actions = '<div role="group" aria-label="Message actions">' + options.labels.map(label =>
+    '<div role="button" aria-label="' + label.replace('NAME', item.from) + '"><svg width="16" height="16"><title>' + label.replace('NAME', item.from) + '</title></svg></div>').join('') + '</div>';
+  return '<div role="group" tabindex="-1"><div class="line' + (me ? ' me' : '') + '">' + face +
+    '<div' + (options.old ? '' : ' role="article" aria-roledescription="mesaj"') + ' tabindex="0">' + inner + '</div>' + actions + '</div></div>';
+}
+
+// Rows are mounted only near the screen and older ones load at the top, as on the real page.
+let chatRun = 0;
+function openChat(items, options) {
+  options = Object.assign({ labels: ENGLISH, reversed: true, virtual: false, firstLoad: items.length, loadDelay: 1000, stuckLoader: false, remount: false }, options);
+  const run = ++chatRun;
+  ui('#page').innerHTML = '<div style="padding:8px"><a href="/deniz.test/">Deniz Test</a></div>' +
+    '<div class="scroller' + (options.reversed ? ' reversed' : '') + '"><div class="rows"></div></div>';
+  const scroller = ui('.scroller');
+  const rows = ui('.rows');
+  const loader = document.createElement('div');
+  loader.setAttribute('role', 'progressbar');
+  loader.style.cssText = 'height:32px';
+  const heightOf = item => item.photo ? 144 : 47;
+  let first = items.length;
+
+  function addOlder(count) {
+    const from = Math.max(0, first - count);
+    const fragment = document.createDocumentFragment();
+    for (let i = from; i < first; i++) {
+      const row = document.createElement('div');
+      row.item = items[i];
+      if (options.virtual) unmount(row); else row.innerHTML = rowHtml(items[i], options);
+      fragment.appendChild(row);
+    }
+    const before = scroller.scrollHeight;
+    loader.remove();
+    rows.prepend(fragment);
+    if (!options.reversed) scroller.scrollTop += scroller.scrollHeight - before;
+    first = from;
+    if (first > 0 || options.stuckLoader) rows.prepend(loader);
+  }
+  function unmount(row) {
+    row.mounted = false;
+    row.innerHTML = '<div style="opacity: 0; height: ' + heightOf(row.item) + 'px;"></div>';
+  }
+  function refresh() {
+    if (!options.virtual) return;
+    const box = scroller.getBoundingClientRect();
+    for (const row of rows.children) {
+      if (!row.item) continue;
+      const rect = row.getBoundingClientRect();
+      const near = rect.bottom > box.top - 100 && rect.top < box.bottom + 100;
+      if (near && !row.mounted) { row.mounted = true; row.innerHTML = rowHtml(row.item, options); }
+      else if (!near && row.mounted) unmount(row);
+    }
+  }
+  let loading = false, steps = 0, seenTop = null;
+  // Polled: scroll events did not arrive reliably in headless Edge with a virtual clock.
+  const timer = setInterval(() => {
+    if (run !== chatRun || !scroller.isConnected) { clearInterval(timer); return; }
+    if (seenTop !== scroller.scrollTop) {
+      seenTop = scroller.scrollTop;
+      moved();
+    }
+  }, 5);
+  function moved() {
+    setTimeout(refresh, 400 / SPEED);
+    // Now and then the whole visible part is drawn again, as after closing a reel.
+    if (options.remount && ++steps % 7 === 0) setTimeout(() => { for (const row of rows.children) if (row.mounted) row.innerHTML = rowHtml(row.item, options); }, 200 / SPEED);
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    const atTop = options.reversed ? scroller.scrollTop <= -max + 5 : scroller.scrollTop <= 5;
+    if (!atTop || loading || first === 0) return;
+    loading = true;
+    setTimeout(() => { loading = false; if (run === chatRun) { addOlder(options.firstLoad); refresh(); seenTop = null; } }, options.loadDelay / SPEED);
+  }
+  addOlder(options.firstLoad);
+  if (!options.reversed) scroller.scrollTop = scroller.scrollHeight;
+  refresh();
+}
+
+async function loadScript() {
+  let source = await (await fetch('../../src/core/instadm-scraper-v2.js', { cache: 'no-store' })).text();
+  const guard = /if \(!\/instagram[\s\S]*?return;\s*\}/;
+  if (!guard.test(source)) throw new Error('address check not found in the script');
+  source = source.replace(guard, '').replace('setTimeout(resolve, ms)', 'setTimeout(resolve, ms / ' + SPEED + ')');
+  (0, eval)(source);
+}
+
+async function scan(during) {
+  localStorage.removeItem('ig-dmkeep-selectors');
+  await loadScript();
+  ui('.idm-lang-btn[data-lang="en"]').click();
+  ui('.idm-scan-btn').click();
+  if (during) await during();
+  for (let i = 0; i < 3000 && ui('.idm-scan-btn').disabled; i++) await wait(50);
+  await wait(50);
+  const out = {
+    tone: ui('.idm-status-badge').dataset.tone,
+    status: ui('.idm-status-text').textContent,
+    dates: Array.from(document.querySelectorAll('.idm-date-pill')).map(node => node.textContent.trim()),
+    messages: Array.from(document.querySelectorAll('.idm-message-card')).map(card => {
+      const text = card.querySelector('.idm-message-text');
+      const image = card.querySelector('.idm-thumb');
+      return {
+        who: card.querySelector('.idm-message-head strong').textContent.trim(),
+        sent: card.classList.contains('is-sent'),
+        text: image ? '' : text ? text.textContent.trim() : '',
+        photo: image ? (decodeURIComponent(image.src).match(/fill="(.*?)"/) || [])[1] : '',
+        voice: !!card.querySelector('.idm-chip.is-audio')
+      };
+    }),
+    loose: document.querySelectorAll('.idm-media-card').length
+  };
+  return out;
+}
+const close = () => ui('[data-action="close"]').click();
+const brief = list => list.map(item => (item.sent ? '>' : '<') + (item.photo ? '[' + item.photo + ']' : item.text));
+const wanted = items => items.filter(item => !item.date).map(item => (item.from === 'me.test' ? '>' : '<') + (item.photo ? '[' + item.photo + ']' : item.voice ? 'Attachment only' : item.text));
+
+const me = text => ({ from: 'me.test', text });
+const you = (text, face) => ({ from: 'deniz.test', text, face });
+const DATES = ['5:32 PM', 'Fri 5:32 PM', 'Dec 24, 2026, 5:32 PM', 'Dec 24, 2026 at 5:32 PM', 'Today 5:32 PM', 'Yesterday 5:32 PM',
+  '24 Dec 2026, 17:32', 'Fri 17:32', 'Cum 17:32', 'Cmt 09:05', 'Dün 17:32', '24 Ara 2026 17:32', '24 Aralık 2026 17:32', 'vie 17:32', 'ayer, 17:32', '24 dic 2026, 5:32 p. m.',
+  'пт 17:32', 'вчера, 17:32', '24 дек. 2026 г., 17:32', '2026年12月24日 17:32', '昨天 17:32', '星期五 下午5:32', '昨天下午5:32',
+  'Fr. 17:32', '24.12.2026, 17:32', '12/24/26, 5:32 PM', 'ven. 17:32', '24 de dez. de 2026, 17:32'];
+const NOT_DATES = ['New messages', 'Deniz named the group Plan 9', 'You started an audio call', '2 replies', 'Seen by 3'];
+
+const CASES = {
+  async 'one to one'() {
+    const items = [
+      { date: 'Fri 5:32 PM' }, you('ok'), you('ok'), me('ok'), you('ok', true), me('17:32'), me('17:32'), you('Like'), you('Seen'), you('bugun 17:32 de gelirim', true),
+      { from: 'me.test', photo: 'teal' }, { from: 'me.test', photo: 'navy' }, { from: 'deniz.test', photo: 'olive', face: true }, { from: 'deniz.test', voice: '0:07', face: true },
+      { date: 'Sat 5:32 PM' }, me('tamam'), { date: 'Fri 5:32 PM' }, me('tamam')
+    ];
+    openChat(items);
+    const got = await scan();
+    check('every message, in order', brief(got.messages), wanted(items));
+    check('repeated date lines stay', got.dates, items.filter(item => item.date).map(item => item.date));
+    check('photos are not listed a second time', got.loose, 0);
+    check('one to one keeps the plain labels', Array.from(new Set(got.messages.map(item => item.who))).sort(), ['Received', 'Sent']);
+    check('a time in a text is not a voice message', got.messages.filter(item => item.voice).length, 1);
+    check('status', got.tone, 'success');
+    // Same text twice must be two separate ticks.
+    document.querySelector('.idm-select-item').click();
+    check('ticking one repeated message selects one', document.querySelectorAll('.idm-select-item:checked').length, 1);
+    close();
+  },
+  async dates() {
+    openChat([].concat(...DATES.map((date, i) => [{ date }, me('m' + i)]), ...NOT_DATES.map((date, i) => [{ date }, me('n' + i)])));
+    const got = await scan();
+    check('dates recognised', got.dates, DATES);
+    check('messages between them', got.messages.length, DATES.length + NOT_DATES.length);
+    close();
+  },
+  async group() {
+    // Names chosen to trip word searches: "clip" and "play" sit inside them.
+    const names = ['clipper.test', 'play_boyraz', 'deniz.test'];
+    const items = [];
+    for (let i = 0; i < 24; i++) {
+      const from = i % 4 === 3 ? 'me.test' : names[(i * 5) % 3];
+      items.push(i % 6 === 1 ? { from, photo: 'hsl(' + i * 9 + ',50%,40%)', face: i % 2 === 0 } : { from, text: i % 5 === 0 ? 'haha' : 'mesaj ' + i, face: i % 2 === 0 });
+    }
+    for (const [label, labels] of [['English', ENGLISH], ['Turkish', TURKISH]]) {
+      openChat(items, { labels });
+      const got = await scan();
+      check('group in ' + label + ': messages', brief(got.messages), wanted(items));
+      check('group in ' + label + ': names', got.messages.map(item => item.who), items.map(item => item.from === 'me.test' ? 'Sent' : item.from));
+      check('group in ' + label + ': no false voice', got.messages.filter(item => item.voice).length, 0);
+      close();
+    }
+  },
+  async long() {
+    const words = ['ok', 'ok', 'tamam', 'ok', 'ok', 'ok', 'evet', 'tamam', 'tamam'];
+    const items = [];
+    for (let i = 0; i < 2600; i++) {
+      if (i % 40 === 0) items.push({ date: (i / 40 % 28 + 1) + ' Dec 2026, 5:32 PM' });
+      const from = i % 7 < 3 ? 'me.test' : 'deniz.test';
+      items.push(i % 50 === 9 ? { from, photo: 'hsl(' + i % 360 + ',50%,' + (30 + i % 41) + '%)' } : { from, text: words[i % 9], face: i % 7 === 6 });
+    }
+    // The second block of old messages takes 12 seconds, a slow connection.
+    openChat(items, { virtual: true, remount: true, firstLoad: 700, loadDelay: 12000 });
+    const got = await scan();
+    check('long chat: every message, in order', brief(got.messages), wanted(items));
+    check('long chat: dates', got.dates.length, items.filter(item => item.date).length);
+    check('long chat: status', got.tone, 'success');
+    close();
+  },
+  async 'plain scroll'() {
+    const items = Array.from({ length: 90 }, (_, i) => i % 3 ? you(i % 2 ? 'evet' : 'satir ' + i) : me('satir ' + i));
+    openChat(items, { reversed: false, virtual: true, firstLoad: 40 });
+    const got = await scan();
+    check('list that scrolls downwards', brief(got.messages), wanted(items));
+    close();
+  },
+  async 'older layout'() {
+    // No article around the message, only role="presentation" bubbles.
+    const items = [{ date: 'Fri 5:32 PM' }, you('ok'), you('ok'), me('ok'), you('play video', true), me('ok'), me('ok')];
+    openChat(items, { old: true });
+    const got = await scan();
+    check('every message, in order', brief(got.messages), wanted(items));
+    check('date', got.dates, ['Fri 5:32 PM']);
+    close();
+  },
+  async incomplete() {
+    const items = Array.from({ length: 30 }, (_, i) => me('satir ' + i));
+    openChat(items, { stuckLoader: true });
+    const got = await scan();
+    check('loader never goes away: warns', got.tone, 'warn');
+    check('loader never goes away: keeps what it has', got.messages.length, 30);
+    close();
+
+    openChat(Array.from({ length: 900 }, (_, i) => me('satir ' + i)), { virtual: true });
+    const stopped = await scan(async () => {
+      for (let i = 0; i < 200 && !/^Scanning/.test(ui('.idm-status-text').textContent); i++) await wait(20);
+      await wait(500);
+      const stop = ui('[data-action="stop"]');
+      check('stop button is there while scanning', !!stop && !stop.hidden, true);
+      if (stop) stop.click();
+    });
+    check('stopped: warns', stopped.tone, 'warn');
+    check('stopped: keeps a part', stopped.messages.length > 5 && stopped.messages.length < 900, true);
+    check('stop button leaves', !ui('[data-action="stop"]') || ui('[data-action="stop"]').hidden, true);
+    close();
+  }
+};
+
+(async () => {
+  const only = new URLSearchParams(location.search).get('case');
+  for (const name of Object.keys(CASES)) {
+    if (only && only !== name) continue;
+    lines.push('', '# ' + name);
+    try {
+      await CASES[name]();
+    } catch (error) {
+      failed++;
+      lines.push('FAIL  ' + (error.stack || error));
+      if (ui('[data-action="close"]')) close();
+    }
+  }
+  ui('#page').innerHTML = '';
+  ui('#result').textContent = (failed ? 'FAILED ' + failed : 'PASSED') + '\n' + lines.join('\n');
+})();
+</script>
+</body>
+</html>

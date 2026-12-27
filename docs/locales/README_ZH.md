@@ -42,8 +42,15 @@
 - **语音消息转成文字** - 专门的模式会收集 Instagram 自己的语音转写结果，让导出内容可以被搜索。
 - **导出前先筛选和搜索** - 用关键词找消息，或者把时间线收窄到只看图片、只看语音、只看 reels。
 - **可以只导出选中的部分** - 勾选你真正需要的消息。
-- **输出用你的语言** - 导出文件里的表头跟随你的语言选择，土耳其语导出写的是 `Gönderilen:` 而不是 `Sent:`。
+- **输出用你的语言** - 导出文件里的表头跟随你的语言选择，土耳其语导出写的是 `Giden:` 而不是 `Sent:`。
 - **扛得住虚拟滚动** - Instagram 会随着滚动卸载消息，扫描是按照这个前提设计的，而不是跟它对着干。
+- **可以把你的页面结构教给它** - Instagram 给不同账号的页面结构并不一样。消息不全时，按 Pick，再点会话里的一条消息，脚本会算出选择器，并在这个浏览器里记住。
+- **群聊里有名字** - 每条消息都带着发送者的用户名。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../design/screenshots/panel-dark.png">
+  <img src="../../design/screenshots/panel-light.png" width="100%" alt="扫描一段虚构会话之后的面板">
+</picture>
 
 ---
 
@@ -74,7 +81,7 @@
 git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 ```
 
-没有构建步骤，也没有依赖。
+不用安装，也不用构建，文件直接粘贴就能用。想改 v2 的话，修改 `src/` 下的各个部分，然后运行 `node build.js`，它会把它们合并成这一个文件。只需要 Node，不需要任何包。
 
 </details>
 
@@ -86,9 +93,9 @@ git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 2. **打开你要保存的那个私信会话。** 脚本读取的是当前显示在屏幕上的会话，所以这一步不是可选的。
 3. 打开控制台。Chrome 和 Edge 按 `F12` 或 `Ctrl + Shift + J`，Firefox 按 `Ctrl + Shift + K`。Mac 上按 `Cmd + Option + J`。
 4. 把 [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) 整个粘贴进去，回车。
-5. 界面出现。启动扫描，等它沿着会话往回走完，然后选择导出格式。
+5. 面板出现（界面为英语、土耳其语或西班牙语）。按 Start Scan，面板会缩到角落，脚本一直走到最早的消息；按 Stop 可以提前结束，已经读到的会保留。面板重新打开后，在 Export 里选择格式。
 
-> **如果你看到 "Conversation container not found"，说明你不在会话里面。** 打开收件箱是不够的。先点进具体的那个会话，等消息渲染出来，然后再粘贴脚本。
+> **如果你看到 "Conversation container not found"，说明你不在会话里面。** 打开收件箱是不够的。先点进具体的那个会话，等消息渲染出来，然后再粘贴脚本。 如果已经在会话里却还是看到它，打开 Selectors，按 Message 那一行的 Pick，再点任意一条消息。
 
 ---
 
@@ -98,13 +105,15 @@ git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 
 | 分组 | 选项 | 作用 |
 |---|---|---|
-| Export | Format | JSON、TXT、Markdown 或 ZIP |
-| Export | Selection | 整段会话，或者只导出你勾选的消息 |
-| Export | Language | 写进导出文件的表头使用的语言 |
-| Filter | Keyword | 只显示包含某个词或短语的消息 |
-| Filter | Type | 只看图片、只看语音，或只看 reels |
-| Media | Download media | 下载真实的媒体文件并打包进 ZIP |
-| Media | Transcription | 为语音消息收集 Instagram 的转写文本 |
+| Chat | 搜索 | 只显示包含某个词或链接的消息 |
+| Chat | 类型 | 全部、消息、图片、语音或 reels |
+| Chat | 复选框 | 只导出勾选的消息。一条都没勾选时导出整段会话 |
+| Selectors | Pick | 点一下消息、发送者、日期、照片、语音或消息列表，把它教给脚本 |
+| Selectors | Copy settings, Paste settings | 以 JSON 形式把教过的设置带到别的浏览器或发给别人 |
+| Export | Download JSON, TXT, MD, ZIP | 保存文件。ZIP 里还会打包媒体文件 |
+| Export | Audio to Text | 为语音消息收集 Instagram 的转写文本 |
+| Export | Options | 哪些链接写进导出文件，以及是否把媒体文件下载进 ZIP |
+| Settings | Language | 英语、土耳其语或西班牙语，用于面板和导出文件的表头 |
 
 这些功能底层是怎么运作的、其中某一项出问题时该怎么办，都写在[教程](./TUTORIAL_ZH.md)里。
 
@@ -124,7 +133,7 @@ git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 <details>
 <summary><b>"Conversation container not found. Open a DM thread first."</b></summary>
 
-脚本在页面上没有找到已渲染的会话。仅仅登录了、或者停在收件箱列表上是不够的。点进具体的会话，等消息可见，然后再粘贴脚本。如果会话已经打开、消息也看得见却仍然报这个错，那就是 Instagram 改了页面结构，请附上你的浏览器版本提一个 issue。
+脚本在页面上没有找到已渲染的会话。仅仅登录了、或者停在收件箱列表上是不够的。点进具体的会话，等消息可见，然后再粘贴脚本。如果会话已经打开却仍然报这个错，说明你的账号用的是脚本不认识的页面结构：打开 Selectors，按 Message 那一行的 Pick，再点任意一条消息。还是不行的话，请附上浏览器版本提一个 issue。
 
 </details>
 
@@ -152,7 +161,7 @@ git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 <details>
 <summary><b>有些旧消息丢了。</b></summary>
 
-Instagram 会随着滚动把消息卸载掉，所以扫描必须沿着会话往回走，把它们重新加载进页面。让它跑完。非常长的对话会花一些时间。
+Instagram 会随着滚动把消息卸载掉，所以扫描必须沿着会话往回走，把它们重新加载进页面。让它跑完。非常长的对话会花一些时间。 如果状态行提示开头或结尾可能缺失，按 Rescan。
 
 </details>
 

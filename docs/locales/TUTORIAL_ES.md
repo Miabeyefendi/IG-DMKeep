@@ -2,7 +2,7 @@
 
 # 📖 Guía de IG-DMKeep
 
-**v2.0.0 · Última actualización 2026-08-18**
+**v3.1.0 · Última actualización 2026-12-27**
 
 [English](../guides/TUTORIAL.md) · [Türkçe](./TUTORIAL_TR.md) · **Español** · [简体中文](./TUTORIAL_ZH.md) · [Русский](./TUTORIAL_RU.md)
 
@@ -46,7 +46,7 @@ Instagram te ofrece una descarga de datos, pero lo que llega es un archivo pensa
   hooks de red (fetch / XHR / PerformanceObserver)
         |                           URLs directas que el DOM nunca muestra
         v
-  fusion por identificador de mensaje
+  fusion por elemento de la pagina
         |
         +--> JSON        estructurado, para procesar
         +--> TXT         plano, para leer
@@ -60,8 +60,9 @@ Lo importante es la segunda entrada. Instagram no pone en el DOM un enlace utili
 
 | Ruta | Qué es |
 |---|---|
-| `instadm-scraper-v2.js` | La herramienta actual, 3700 líneas, todo lo descrito aquí |
-| `instadm-scraper.js` | La versión original, 342 líneas, salida por consola y exportación de texto |
+| `src/core/instadm-scraper-v2.js` | La herramienta actual, todo lo descrito aquí. Es el archivo que se pega |
+| `src/core/v2/`, `src/configs/`, `src/utils/`, `src/services/`, `src/assets/` | Las partes de v2. `node build.js` las une en el archivo de arriba |
+| `src/core/instadm-scraper.js` | La versión original, 342 líneas, salida por consola y exportación de texto |
 
 ---
 
@@ -85,28 +86,38 @@ Algunos navegadores bloquean el código pegado en la consola hasta que escribes 
 
 ### Verificar que ha funcionado
 
-El panel aparece sobre la página. Si en su lugar ves `Conversation container not found`, el paso 2 no ocurrió: entra en el hilo e inténtalo otra vez.
+El panel aparece sobre la página. Si en su lugar ves `Conversation container not found`, el paso 2 no ocurrió: entra en el hilo e inténtalo otra vez. Si ya estás dentro, abre Selectores, pulsa Elegir junto a Mensaje y haz clic en cualquier mensaje.
 
 ### Desinstalar
 
-Recarga la página. No se instala nada y nada persiste.
+Pulsa Cerrar en el panel o recarga la página. No se instala nada. Si enseñaste selectores, quedan en el `localStorage` del navegador con el nombre `ig-dmkeep-selectors`; para borrarlos, pulsa Borrar junto a cada uno en Selectores.
 
 ---
 
 ## 🖥️ Recorrido por la interfaz
 
-El panel se inyecta en la página y flota sobre ella. La maquetación de debajo queda intacta, así que Instagram sigue funcionando con el panel abierto.
+El panel se inyecta en la página y flota sobre ella. La maquetación de debajo queda intacta, así que Instagram sigue funcionando con el panel abierto. A la izquierda hay un menú con cuatro pantallas, que en ventanas estrechas pasa abajo. La línea de estado y el botón de escaneo están arriba en todas. El panel sigue el tema claro u oscuro del ordenador.
 
 | Zona | Qué contiene |
 |---|---|
-| Scan | Inicio, progreso y el recuento de mensajes en curso |
-| Filter | Caja de palabra clave y filtros de tipo para imágenes, audio y reels |
-| Timeline | Los mensajes recogidos, cada uno con una casilla |
-| Export | Selector de formato, selector de idioma, interruptores de medios y transcripción |
+| Chat | Cifras, búsqueda, filtro por tipo y los mensajes recogidos, cada uno con una casilla |
+| Selectores | Qué encontró el script como mensaje, remitente, fecha, foto y mensaje de voz, con botones Elegir para corregirlo |
+| Exportar | Botones de descarga, audio a texto, opciones de enlaces y archivos multimedia |
+| Ajustes | Idioma, versión, enlaces |
+
+Durante el escaneo el panel se reduce a la esquina; el estado, el progreso y el botón Detener siguen a la vista.
 
 ---
 
 ## 🧩 Referencia de funciones
+
+### Enseñar selectores
+
+**Qué hace.** Cuando el script no encuentra los mensajes o los mezcla, le muestras qué parte de la página es cada cosa.
+
+**Cómo funciona.** En Selectores, pulsa Elegir en una fila y haz clic en esa parte del chat. El script deduce un selector, enmarca todo lo que coincide en la página y dice cuántos encontró. Si alguno queda sin marco, haz clic también en él o pulsa Probar otra opción. Con Usar esto, el selector se guarda en ese navegador y tiene prioridad sobre la búsqueda automática. Esc cancela. Copiar ajustes da lo que enseñaste en JSON; quien tenga el mismo diseño puede usarlo con Pegar ajustes.
+
+**Límites.** Solo puedes hacer clic en lo que está en pantalla. Si Instagram cambia el diseño, el selector deja de encontrar nada, la fila muestra 0 y hay que elegir de nuevo.
 
 ### Captura de medios y sistema de hooks
 
@@ -120,9 +131,9 @@ El panel se inyecta en la página y flota sobre ella. La maquetación de debajo 
 
 **Qué hace.** Decide, para cada mensaje, si lo enviaste tú o la otra persona.
 
-**Cómo funciona.** Instagram no etiqueta esto de forma que sobreviva a sus propios rediseños, así que la dirección se deduce de la disposición y la posición estructural, no de un nombre de clase que cambia cada pocos meses. Los mensajes se agrupan por tandas, porque un bloque de mensajes consecutivos de una misma persona comparte dirección.
+**Cómo funciona.** Instagram pone el nombre de usuario del autor en las etiquetas de los botones que hay junto a cada mensaje. El script lo lee de ahí, sea cual sea el idioma de la página, o del enlace al perfil, y deduce cuál es el tuyo por el lado en que aparecen los mensajes. Si no hay etiqueta, se guía solo por la disposición.
 
-**Límites.** Los grupos con varios participantes son más difíciles que las conversaciones de dos, y los tipos de mensaje poco habituales pueden atribuirse mal.
+**Límites.** En los grupos aparece el nombre; en las conversaciones de dos, Recibido y Enviado. Un mensaje sin etiqueta ni enlace al perfil queda sin nombre; en ese caso enseña el Remitente en Selectores.
 
 ### Transcripción de mensajes de voz
 
@@ -144,31 +155,21 @@ El panel se inyecta en la página y flota sobre ella. La maquetación de debajo 
 
 ## ⚙️ Referencia de configuración
 
-### Export
-
-| Opción | Valores | Efecto |
+| Grupo | Opción | Qué hace |
 |---|---|---|
-| Format | JSON, TXT, Markdown, ZIP | Forma de la salida. ZIP es la única que incluye archivos multimedia. |
-| Selection | Todo, o los mensajes marcados | Exportar todo, o solo lo seleccionado |
-| Language | Inglés, turco, español | Idioma de las cabeceras escritas en el archivo |
-
-### Filter
-
-| Opción | Efecto |
-|---|---|
-| Keyword | Mostrar solo los mensajes que contienen el texto |
-| Type | Reducir a solo imágenes, solo audio o solo reels |
-
-### Media
-
-| Opción | Efecto |
-|---|---|
-| Download media | Descargar los archivos reales e incluirlos en el ZIP |
-| Transcription | Recoger las transcripciones de Instagram para los mensajes de voz |
+| Chat | Búsqueda | Muestra solo los mensajes que contienen una palabra o un enlace |
+| Chat | Tipo | Todo, mensajes, imágenes, audio o reels |
+| Chat | Casillas | Marca mensajes para exportar solo esos. Sin ninguno marcado se exporta toda la conversación |
+| Selectores | Elegir | Enseña al script un mensaje, remitente, fecha, foto, mensaje de voz o la lista haciendo clic en ellos |
+| Selectores | Copiar ajustes, Pegar ajustes | Lleva lo que enseñaste a otro navegador o persona en JSON |
+| Exportar | Descargar JSON, TXT, MD, ZIP | Guarda el archivo. El ZIP incluye también los archivos multimedia |
+| Exportar | Audio a texto | Recoge las transcripciones de Instagram de los mensajes de voz |
+| Exportar | Opciones | Qué enlaces entran en la exportación y si los archivos multimedia se descargan al ZIP |
+| Ajustes | Idioma | Español, inglés o turco, para el panel y las cabeceras de la exportación |
 
 ### Dónde se guarda algo
 
-En ningún sitio. No se escribe nada fuera del archivo de exportación que guarda tu navegador, y no se conserva nada entre ejecuciones. Recargar la página lo termina todo.
+Tus mensajes, en ningún sitio. No se escribe nada fuera del archivo de exportación que guarda tu navegador, y al recargar la página lo recogido desaparece. Lo único que queda son los selectores, si enseñaste alguno: `ig-dmkeep-selectors` en `localStorage`. No contiene mensajes ni nombres, solo selectores CSS.
 
 ---
 
@@ -177,12 +178,17 @@ En ningún sitio. No se escribe nada fuera del archivo de exportación que guard
 ### "Conversation container not found. Open a DM thread first."
 
 **Causa.** El script no encontró una conversación renderizada. No basta con haber iniciado sesión ni con estar en la lista de la bandeja.
-**Solución.** Entra en el hilo, espera a que los mensajes sean visibles y luego pega. Si el hilo está abierto y el error persiste, Instagram ha cambiado su marcado; abre una incidencia con tu navegador y versión.
+**Solución.** Entra en el hilo, espera a que los mensajes sean visibles y luego pega. Si el hilo está abierto y el error persiste, pulsa Elegir junto a Mensaje en Selectores y haz clic en cualquier mensaje. Si tampoco funciona, abre una incidencia con tu navegador y versión.
 
 ### Faltan mensajes antiguos en la exportación
 
 **Causa.** Instagram descarga mensajes de la página conforme te desplazas, así que no están en el DOM para leerse.
-**Solución.** Deja que el escaneo termine. Recorre el hilo hacia atrás a propósito. Las conversaciones largas llevan tiempo.
+**Solución.** Deja que el escaneo termine. Recorre el hilo hacia atrás a propósito. Las conversaciones largas llevan tiempo. Si la línea de estado avisa de que puede faltar el principio o el final, pulsa Reescanear.
+
+### Faltan mensajes, salen mezclados o con el remitente equivocado
+
+**Causa.** Instagram entrega a tu cuenta un diseño que el script no conoce.
+**Solución.** En Selectores, pulsa Elegir en la fila que esté mal, haz clic en esa parte del chat y luego pulsa Reescanear.
 
 ### Falta material, o el ZIP tiene menos archivos de los esperados
 
@@ -217,7 +223,7 @@ No. Solo puede ver lo que tu propia sesión iniciada ya es capaz de mostrar.
 Porque 342 líneas se leen de una sentada y se verifican a ojo. Hay quien prefiere auditar un script pequeño antes que confiar en uno grande.
 
 **¿Funciona en la versión móvil?**
-No. La conversación se renderiza de otra forma y los selectores no aplican.
+No. La conversación se renderiza de otra forma y no está probado.
 
 ---
 
