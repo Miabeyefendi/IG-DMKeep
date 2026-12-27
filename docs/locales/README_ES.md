@@ -42,8 +42,15 @@
 - **Mensajes de voz como texto** - un modo dedicado recoge las transcripciones propias de Instagram para las notas de voz, de modo que la exportación sea buscable.
 - **Filtra y busca antes de exportar** - encuentra mensajes por palabra clave, o reduce la línea de tiempo solo a imágenes, audio o reels.
 - **Exporta una selección, no solo todo** - marca los mensajes que realmente quieres.
-- **Salida en tu idioma** - las cabeceras de la exportación siguen tu elección de idioma, así que una exportación en turco pone `Gönderilen:` y no `Sent:`.
+- **Salida en tu idioma** - las cabeceras de la exportación siguen tu elección de idioma, así que una exportación en turco pone `Giden:` y no `Sent:`.
 - **Aguanta el scroll virtual** - Instagram descarga mensajes conforme te desplazas; el escaneo está construido teniendo eso en cuenta en vez de pelearse con ello.
+- **Puedes enseñarle tu diseño** - Instagram no entrega el mismo marcado a todas las cuentas. Si faltan mensajes, pulsa Elegir y haz clic en un mensaje de tu chat; el script deduce el selector y lo recuerda en ese navegador.
+- **Nombres en los grupos** - cada mensaje lleva el nombre de usuario de quien lo escribió.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../design/screenshots/panel-dark.png">
+  <img src="../../design/screenshots/panel-light.png" width="100%" alt="El panel tras escanear un chat inventado">
+</picture>
 
 ---
 
@@ -74,7 +81,7 @@
 git clone https://github.com/Miabeyefendi/IG-DMKeep.git
 ```
 
-Sin compilación y sin dependencias.
+No hay nada que instalar ni compilar: el archivo está listo para pegar. Si quieres modificar v2, edita las partes en `src/` y ejecuta `node build.js`, que las une en ese único archivo. Solo necesita Node, sin paquetes.
 
 </details>
 
@@ -86,9 +93,9 @@ Sin compilación y sin dependencias.
 2. **Abre el hilo de DM que quieres guardar.** El script lee la conversación que está en pantalla, así que este paso no es opcional.
 3. Abre la consola. `F12` o `Ctrl + Shift + J` en Chrome y Edge, `Ctrl + Shift + K` en Firefox. En Mac, `Cmd + Option + J`.
 4. Pega [`instadm-scraper-v2.js`](../../src/core/instadm-scraper-v2.js) completo y pulsa Enter.
-5. Aparece la interfaz. Inicia el escaneo, espera a que recorra el hilo hacia atrás y luego elige un formato de exportación.
+5. Aparece el panel. Pulsa Iniciar escaneo. Se reduce a la esquina y retrocede hasta el mensaje más antiguo; Detener lo corta antes y conserva lo leído. Cuando vuelva a abrirse, elige un formato en Exportar.
 
-> **Si te sale "Conversation container not found", no estás dentro de un hilo.** Abrir la bandeja de entrada no basta. Entra en la conversación concreta, espera a que se rendericen los mensajes y solo entonces pega el script.
+> **Si te sale "Conversation container not found", no estás dentro de un hilo.** Abrir la bandeja de entrada no basta. Entra en la conversación concreta, espera a que se rendericen los mensajes y solo entonces pega el script. Si ya estás dentro y sigue saliendo, abre Selectores, pulsa Elegir junto a Mensaje y haz clic en cualquier mensaje.
 
 ---
 
@@ -98,13 +105,15 @@ Todo se ajusta en la interfaz, no se edita nada en el archivo.
 
 | Grupo | Opción | Qué hace |
 |---|---|---|
-| Export | Format | JSON, TXT, Markdown o ZIP |
-| Export | Selection | La conversación entera, o solo los mensajes que marques |
-| Export | Language | Idioma de las cabeceras escritas en el archivo exportado |
-| Filter | Keyword | Mostrar solo mensajes que contengan una palabra o frase |
-| Filter | Type | Solo imágenes, solo audio o solo reels |
-| Media | Download media | Descargar los archivos reales y empaquetarlos en el ZIP |
-| Media | Transcription | Recoger las transcripciones de Instagram para los mensajes de voz |
+| Chat | Búsqueda | Muestra solo los mensajes que contienen una palabra o un enlace |
+| Chat | Tipo | Todo, mensajes, imágenes, audio o reels |
+| Chat | Casillas | Marca mensajes para exportar solo esos. Sin ninguno marcado se exporta toda la conversación |
+| Selectores | Elegir | Enseña al script un mensaje, remitente, fecha, foto, mensaje de voz o la lista haciendo clic en ellos |
+| Selectores | Copiar ajustes, Pegar ajustes | Lleva lo que enseñaste a otro navegador o persona en JSON |
+| Exportar | Descargar JSON, TXT, MD, ZIP | Guarda el archivo. El ZIP incluye también los archivos multimedia |
+| Exportar | Audio a texto | Recoge las transcripciones de Instagram de los mensajes de voz |
+| Exportar | Opciones | Qué enlaces entran en la exportación y si los archivos multimedia se descargan al ZIP |
+| Ajustes | Idioma | Español, inglés o turco, para el panel y las cabeceras de la exportación |
 
 Cómo funciona cada una por dentro, y qué hacer cuando alguna falla, está en la [guía](./TUTORIAL_ES.md).
 
@@ -124,7 +133,7 @@ Cómo funciona cada una por dentro, y qué hacer cuando alguna falla, está en l
 <details>
 <summary><b>"Conversation container not found. Open a DM thread first."</b></summary>
 
-El script no encontró una conversación renderizada en la página. No basta con haber iniciado sesión ni con estar en la lista de la bandeja de entrada. Abre el hilo concreto, espera a que los mensajes sean visibles y solo entonces pega el script. Si el hilo está abierto y aun así lo ves, Instagram ha cambiado su marcado; abre una incidencia indicando la versión de tu navegador.
+El script no encontró una conversación renderizada en la página. No basta con haber iniciado sesión ni con estar en la lista de la bandeja de entrada. Abre el hilo concreto, espera a que los mensajes sean visibles y solo entonces pega el script. Si el hilo está abierto y aun así lo ves, tu cuenta tiene un diseño que el script no conoce: abre Selectores, pulsa Elegir junto a Mensaje y haz clic en cualquier mensaje. Si tampoco funciona, abre una incidencia indicando la versión de tu navegador.
 
 </details>
 
@@ -152,7 +161,7 @@ Porque descarga los archivos multimedia uno a uno y los empaqueta en el navegado
 <details>
 <summary><b>Faltan algunos mensajes antiguos.</b></summary>
 
-Instagram descarga mensajes de la memoria conforme te desplazas, así que el escaneo tiene que recorrer el hilo hacia atrás para traerlos de vuelta a la página. Déjalo terminar. En conversaciones muy largas esto lleva su tiempo.
+Instagram descarga mensajes de la memoria conforme te desplazas, así que el escaneo tiene que recorrer el hilo hacia atrás para traerlos de vuelta a la página. Déjalo terminar. En conversaciones muy largas esto lleva su tiempo. Si la línea de estado avisa de que puede faltar el principio o el final, pulsa Reescanear.
 
 </details>
 

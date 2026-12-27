@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IG-DMKeep selector tests</title>
+<!--
+  Runs the real script against three made-up DM layouts. All names and messages are invented.
+  Look at one layout by hand: selectors.html?layout=custom
+-->
+<style>
+  body { margin: 0; font: 14px sans-serif; background: #fff; color: #111; }
+  #page { display: flex; height: 100vh; }
+  #inbox { width: 260px; overflow-y: auto; border-right: 1px solid #ddd; }
+  #inbox .notes { overflow-x: auto; white-space: nowrap; }
+  #inbox .thread { padding: 24px 12px; }
+  #chat { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .scroller { flex: 1; overflow-y: auto; display: flex; flex-direction: column-reverse; min-height: 0; }
+  .row { display: flex; align-items: flex-end; padding: 6px 14px; }
+  .row.me { justify-content: flex-end; }
+  .face { width: 28px; height: 28px; margin-right: 8px; }
+  .face img { width: 28px; height: 28px; display: block; }
+  .bubble { display: block; background: #eee; border-radius: 16px; padding: 8px 12px; max-width: 320px; }
+  .me .bubble { background: #3797f0; color: #fff; }
+  .photo { display: block; width: 236px; height: 132px; }
+  .when { display: block; text-align: center; color: #777; padding: 12px; }
+</style>
+</head>
+<body>
+<div id="page"></div>
+<pre id="result">RUNNING</pre>
+<script>
+const PIXEL = color => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540"><rect width="960" height="540" fill="' + color + '"/></svg>');
+
+// kind: text, photo, voice, date
+const CHAT = [
+  { kind: 'date', text: 'Thu 5:32 PM' },
+  { kind: 'text', from: 'deniz.test', text: 'selam' },
+  { kind: 'text', from: 'me', text: 'selam, geldin mi' },
+  { kind: 'photo', from: 'me', color: 'teal' },
+  { kind: 'photo', from: 'deniz.test', color: 'olive' },
+  { kind: 'text', from: 'deniz.test', text: 'yoldayim' },
+  { kind: 'voice', from: 'deniz.test', text: '0:07' },
+  { kind: 'date', text: 'Yesterday, late' },
+  { kind: 'text', from: 'me', text: 'tamam bekliyorum' },
+  { kind: 'text', from: 'me', text: 'kapi acik' },
+  { kind: 'text', from: 'deniz.test', text: 'iki dakikaya oradayim, kahveyi koy' },
+  { kind: 'text', from: 'me', text: 'koydum' }
+];
+const MESSAGES = CHAT.filter(item => item.kind !== 'date').length;
+
+const actions = from => '<div role="group" aria-label="Message actions">' +
+  ['React to message from ', 'Reply to message from ', 'See more options for message from ']
+    .map(label => '<div role="button" aria-label="' + label + from + '"><svg width="16" height="16"><title>' + label + from + '</title></svg></div>').join('') + '</div>';
+
+const LAYOUTS = {
+  // The layout Instagram served in December 2026: photos carry no role="presentation".
+  article(item) {
+    if (item.kind === 'date') return '<div><div class="xa1"><span class="when xd1 xt1" dir="auto">' + item.text + '</span></div></div>';
+    const me = item.from === 'me';
+    const inner = item.kind === 'photo'
+      ? '<div class="xb7" role="button" tabindex="0"><img class="photo xi1" alt="" src="' + PIXEL(item.color) + '"></div>'
+      : item.kind === 'voice'
+        ? '<div role="presentation" class="bubble xv1"><div role="button" aria-label="Play voice message">&#9654;</div><span class="xv2">' + item.text + '</span></div>'
+        : '<div class="xb1"><div role="presentation" class="bubble xb2"><span class="xt1" dir="auto"><div dir="auto" class="xt2">' + item.text + '</div></span></div></div>';
+    const face = me ? '' : '<div class="face"><a aria-label="Open the profile page of ' + item.from + '" href="/' + item.from + '"><img alt="" src="' + PIXEL('gray') + '"></a></div>';
+    return '<div class="xa1"><div role="group" tabindex="-1"><div class="row' + (me ? ' me' : '') + '">' + face +
+      '<div role="article" aria-roledescription="message" tabindex="0"><div role="none">' + inner + '</div></div>' + actions(item.from) + '</div></div></div>';
+  },
+  // No role, no dir, invented tag names: nothing the automatic search knows.
+  custom(item) {
+    if (item.kind === 'date') return '<dm.day class="when">' + item.text + '</dm.day>';
+    const me = item.from === 'me';
+    const inner = item.kind === 'photo' ? '<img class="photo" alt="" src="' + PIXEL(item.color) + '">'
+      : item.kind === 'voice' ? '<dm.voice>' + item.text + '</dm.voice>' : '<dm.text>' + item.text + '</dm.text>';
+    return '<dm.row class="row' + (me ? ' me' : '') + '">' + (me ? '' : '<dm.name>' + item.from + '</dm.name>') + '<dm.msg class="bubble">' + inner + '</dm.msg></dm.row>';
+  },
+  // Only class names, and sent and received differ.
+  classes(item) {
+    if (item.kind === 'date') return '<div class="q8 when">' + item.text + '</div>';
+    const me = item.from === 'me';
+    const inner = item.kind === 'photo' ? '<img class="photo z3" alt="" src="' + PIXEL(item.color) + '">'
+      : item.kind === 'voice' ? '<div class="z9">' + item.text + '</div>' : '<div class="z1">' + item.text + '</div>';
+    return '<div class="q1 row' + (me ? ' me' : '') + '">' + (me ? '' : '<div class="q4">' + item.from + '</div>') + '<div class="bubble q2 ' + (me ? 'q2a' : 'q2b') + '">' + inner + '</div></div>';
+  }
+};
+
+function render(name) {
+  const inbox = '<div id="inbox" role="navigation"><div class="notes" role="presentation"><span dir="auto">note</span></div>' +
+    Array.from({ length: 30 }, (_, i) => '<div class="thread" role="button">Thread ' + i + '</div>').join('') + '</div>';
+  document.getElementById('page').innerHTML = inbox +
+    '<div id="chat"><div style="padding:12px"><a href="/deniz.test/">Deniz Test</a></div><div class="scroller"><div>' + CHAT.map(LAYOUTS[name]).join('') + '</div></div></div>';
+}
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const ui = selector => document.querySelector(selector);
+const lines = [];
+let failed = 0;
+function check(label, actual, expected) {
+  const ok = JSON.stringify(actual) === JSON.stringify(expected);
+  if (!ok) failed++;
+  lines.push((ok ? 'ok    ' : 'FAIL  ') + label + (ok ? '' : '\n      got      ' + JSON.stringify(actual) + '\n      expected ' + JSON.stringify(expected)));
+}
+
+async function loadScript() {
+  let source = await (await fetch('../../src/core/instadm-scraper-v2.js', { cache: 'no-store' })).text();
+  // Only the address check and the waiting times change, the rest runs as shipped.
+  const guard = /if \(!\/instagram[\s\S]*?return;\s*\}/;
+  if (!guard.test(source)) throw new Error('address check not found in the script');
+  source = source.replace(guard, '').replace('setTimeout(resolve, ms)', 'setTimeout(resolve, ms / 50)');
+  (0, eval)(source);
+}
+
+let pageClicks = 0;
+document.getElementById('page').addEventListener('click', event => { pageClicks++; event.preventDefault(); });
+function clickOn(node) {
+  node.scrollIntoView({ block: 'center' });
+  const rect = node.getBoundingClientRect();
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) {
+    node.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, composed: true, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }));
+  }
+}
+const saved = () => {
+  const stored = JSON.parse(localStorage.getItem('ig-dmkeep-selectors') || '{}').selectors || {};
+  return Object.fromEntries(Object.keys(stored).sort().map(role => [role, stored[role]]));
+};
+const matched = selector => Array.from(document.querySelectorAll('#page ' + selector.replace(/,/g, ', #page ')));
+
+async function teach(role, node, label, expected, extra) {
+  ui('.idm-sel-row[data-role="' + role + '"] .idm-sel-pick').click();
+  await wait(20);
+  clickOn(node);
+  await wait(40);
+  if (extra) { clickOn(extra); await wait(40); }
+  check(label + ' count shown', ui('.idm-pick-count').textContent, String(expected));
+  ui('.idm-pick-accept').click();
+  await wait(20);
+  const selector = saved()[role];
+  check(label + ' saved', selector ? matched(selector).length : 'nothing saved', expected);
+  lines.push('      ' + role + ' = ' + selector);
+}
+
+const find = (selector, text) => Array.from(document.querySelectorAll('.scroller ' + selector)).find(node => !text || node.textContent.trim() === text);
+
+async function runLayout(name) {
+  lines.push('', '# ' + name);
+  localStorage.removeItem('ig-dmkeep-selectors');
+  render(name);
+  await loadScript();
+  const received = CHAT.filter(item => item.from === 'deniz.test').length;
+  const photos = CHAT.filter(item => item.kind === 'photo').length;
+  const dates = CHAT.length - MESSAGES;
+  pageClicks = 0;
+  check('automatic message count', ui('.idm-sel-row[data-role="message"] .idm-sel-count').textContent, name === 'article' ? String(MESSAGES) : '0');
+
+  if (name === 'article') {
+    await teach('message', find('.xt2', 'selam'), 'message', MESSAGES);
+    await teach('sender', find('.face img'), 'sender', received);
+    await teach('date', find('.when'), 'date', dates);
+    await teach('image', find('.photo'), 'image', photos);
+    await teach('audio', find('.xv2'), 'audio', 1);
+  } else if (name === 'custom') {
+    await teach('message', find('dm\\.text', 'selam'), 'message', MESSAGES);
+    await teach('sender', find('dm\\.name'), 'sender', received);
+    await teach('date', find('dm\\.day'), 'date', dates);
+    await teach('image', find('.photo'), 'image', photos);
+    await teach('audio', find('dm\\.voice'), 'audio', 1);
+  } else {
+    await teach('message', find('.z1', 'selam'), 'message', MESSAGES, find('.photo'));
+    await teach('sender', find('.q4'), 'sender', received);
+    await teach('date', find('.q8'), 'date', dates);
+    await teach('image', find('.photo'), 'image', photos);
+    await teach('audio', find('.z9'), 'audio', 1);
+  }
+  check('list count', ui('.idm-sel-row[data-role="list"] .idm-sel-count').textContent, '1');
+  await teach('list', find('.photo'), 'list', 1);
+  check('list is the scroller', matched(saved().list)[0] === ui('.scroller'), true);
+  check('picking clicks never reach the page', pageClicks, 0);
+
+  ui('.idm-scan-btn').click();
+  for (let i = 0; i < 400 && (i < 5 || ui('.idm-scan-btn').disabled); i++) await wait(50);
+  const cards = Array.from(document.querySelectorAll('.idm-message-card'));
+  check('scan: messages', cards.length, MESSAGES);
+  check('scan: dates', Array.from(document.querySelectorAll('.idm-date-pill')).map(node => node.textContent.trim()), CHAT.filter(item => item.kind === 'date').map(item => item.text));
+  check('scan: sender names', cards.filter(card => card.querySelector('.idm-message-head strong').textContent.trim() === 'deniz.test').length, received);
+  check('scan: photos', cards.filter(card => card.querySelector('.idm-chip.is-image')).length, photos);
+  check('scan: voice', cards.filter(card => card.querySelector('.idm-chip.is-audio')).length >= 1, true);
+  check('scan: message text', cards.some(card => /kahveyi koy/.test(card.textContent)), true);
+  check('scan: no name inside the text', cards.some(card => /deniz\.test/.test((card.querySelector('.idm-message-text') || card.querySelector('.idm-chip-row') || card).textContent)), false);
+
+  // Reopen: the taught selectors must come back.
+  const before = saved();
+  ui('[data-action="close"]').click();
+  check('close removes everything', document.querySelectorAll('[id^="instadm-scraper"]').length, 0);
+  await loadScript();
+  check('remembered after reopening', ui('.idm-sel-row[data-role="message"] .idm-sel-input').value, before.message);
+  check('message count after reopening', ui('.idm-sel-row[data-role="message"] .idm-sel-count').textContent, String(MESSAGES));
+
+  // Escape leaves things as they were, a broken selector is refused.
+  ui('.idm-sel-row[data-role="date"] .idm-sel-pick').click();
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  check('escape keeps the old selector', saved().date, before.date);
+  check('escape closes the picker', !!ui('.idm-pick-bar'), false);
+  const input = ui('.idm-sel-row[data-role="message"] .idm-sel-input');
+  input.value = '][';
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+  check('broken selector refused', saved().message, before.message);
+
+  // Share as JSON.
+  window.prompt = () => JSON.stringify({ format: 1, selectors: { message: before.message, date: '][', other: 'div' } });
+  ui('.idm-sel-paste').click();
+  check('import keeps only valid known entries', saved(), before);
+  window.prompt = () => 'not json';
+  ui('.idm-sel-paste').click();
+  check('bad import changes nothing', saved(), before);
+
+  ui('.idm-sel-row[data-role="message"] .idm-sel-clear').click();
+  check('clear goes back to automatic', saved().message, undefined);
+  ui('[data-action="close"]').click();
+}
+
+(async () => {
+  const only = new URLSearchParams(location.search).get('layout');
+  if (only) {
+    document.getElementById('result').remove();
+    render(only);
+    await loadScript();
+    return;
+  }
+  try {
+    for (const name of Object.keys(LAYOUTS)) await runLayout(name);
+  } catch (error) {
+    failed++;
+    lines.push('FAIL  ' + (error.stack || error));
+  }
+  document.getElementById('page').innerHTML = '';
+  document.getElementById('result').textContent = (failed ? 'FAILED ' + failed : 'PASSED') + '\n' + lines.join('\n');
+})();
+</script>
+</body>
+</html>
